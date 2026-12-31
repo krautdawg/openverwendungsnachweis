@@ -1,0 +1,6 @@
+"EXTF";700;21;"Buchungsstapel";12;20260801000000000;;"";"";"";1001;1;20260101;4;20260301;20260731;"Beispiel";"";1;0;0;"EUR"
+"Umsatz (ohne Soll/Haben-Kz)";"Soll/Haben-Kennzeichen";"WKZ Umsatz";"Kurs";"Basis-Umsatz";"WKZ Basis-Umsatz";"Konto";"Gegenkonto (ohne BU-Schlüssel)";"BU-Schlüssel";"Belegdatum";"Belegfeld 1";"Belegfeld 2";"Skonto";"Buchungstext";;;;;;;;;;;;;;;;;;;;;;;"KOST1 - Kostenstelle";"KOST2 - Kostenstelle"
+3000,00;"S";"EUR";;;;4120;1200;;1503;"R01";;;"Gehalt Maerz";;;;;;;;;;;;;;;;;;;;;;;"BUND";
+2380,00;"S";"EUR";;;;4900;1200;;2005;"R03";;;"Honorar Workshop";;;;;;;;;;;;;;;;;;;;;;;"BUND";
+1190,00;"S";"EUR";;;;4960;70001;;0206;"R04";;;"Miete Tonanlage";;;;;;;;;;;;;;;;;;;;;;;"";
+1190,00;"S";"EUR";;;;70001;1200;;1206;"R04";;;"Zahlung Tonanlage";;;;;;;;;;;;;;;;;;;;;;;"";

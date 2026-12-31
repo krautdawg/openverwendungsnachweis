@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenVerwendungsnachweis: grant accounting in Germany, receipt by receipt</title>
+<meta name="description" content="Open-source app for associations and others who receive grants in Germany: every total in the proof of use opens down to its receipts. Demo without registration.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#dbe64c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#262c0c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://openverwendungsnachweis.saas-killer.com/">
+<link rel="alternate" hreflang="de" href="https://openverwendungsnachweis.saas-killer.de/">
+<link rel="alternate" hreflang="en" href="https://openverwendungsnachweis.saas-killer.com/">
+<link rel="alternate" hreflang="x-default" href="https://openverwendungsnachweis.saas-killer.de/">
+<link rel="icon" href="/app/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app/assets/landing.css">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="OpenVerwendungsnachweis">
+<meta property="og:title" content="Grant accounting for Germany: every total shows its receipts">
+<meta property="og:description" content="Open-source app for associations and others who receive grants in Germany: every total in the proof of use opens down to its receipts. Demo without registration.">
+<meta property="og:url" content="https://openverwendungsnachweis.saas-killer.com/">
+<meta property="og:image" content="https://openverwendungsnachweis.saas-killer.com/landing/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main>
+<section class="hero"><div class="container">
+  <header class="top"><a class="wordmark" href="/" aria-label="OpenVerwendungsnachweis, home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M14 1v5c-2.700 0-4 1.100-4 3.700v2c0 2.200-.9 3.600-2.500 4.300C9.100 16.700 10 18.100 10 20.300v2c0 2.600 1.300 3.700 4 3.700v5c-5.800 0-8.700-2.700-8.700-8v-2c0-2-1.300-2.900-4.300-2.900v-4.200c3 0 4.300-.9 4.300-2.900V9C5.300 3.700 8.200 1 14 1z"/><path d="M18 1.500h13v11H18zM18 16h13v5.500H18zM18 25h13v5.500H18z"/></svg><span>OpenVerwendungsnachweis</span></a><nav aria-label="Page"><a class="breit" href="https://github.com/krautdawg/openverwendungsnachweis">Source code</a><a href="/?lang=de" hreflang="de" lang="de">Deutsch</a></nav></header>
+  <h1 id="main">Every total shows its receipts</h1>
+  <div class="los"><p>Account for German grants (Fördermittel) without counting a receipt for too much. Open source, for associations and others who receive public or private funding.</p><a class="btn btn--primary" href="/app/">Open the demo</a></div>
+  <div class="kette" data-kette>
+    <p class="ganz"><b class="z">€9,002.31</b><span>Expenses in the proof for the federal funder</span></p>
+    <span class="klammer frueh k-gross" aria-hidden="true"></span>
+    <ul class="positionen"><li><button type="button" data-pos="0" aria-pressed="false" aria-controls="hb"><span>Staff</span><b class="z">6,100.00</b></button></li><li><button type="button" data-pos="1" aria-pressed="false" aria-controls="hb"><span>Fees</span><b class="z">2,380.00</b></button></li><li><button type="button" data-pos="2" aria-pressed="true" aria-controls="hb"><span>Materials</span><b class="z">522.31</b></button></li></ul>
+    <span class="klammer frueh k-mittel" style="--p:0.8333" aria-hidden="true"></span>
+    <div class="hb" id="hb" aria-live="polite">
+      <ol data-belege="0" aria-label="Receipts for Staff" hidden><li><span class="nr">R01</span><span>Salary for March</span><b class="z">3,000.00</b></li><li><span class="nr">R02</span><span>Salary for April</span><b class="z">3,100.00</b></li></ol>
+      <ol data-belege="1" aria-label="Receipts for Fees" hidden><li><span class="nr">R03</span><span>Workshop leader</span><b class="z">2,380.00</b></li></ol>
+      <ol data-belege="2" aria-label="Receipts for Materials"><li><span class="nr">R04</span><span>Sound system <small>part of 1,190.00</small></span><b class="z">357.00</b></li><li><span class="nr">R06</span><span>Office supplies</span><b class="z">89.90</b></li><li><span class="nr">R05</span><span>Posters <small>part of 333.33</small></span><b class="z">111.11</b></li><li><span class="nr">R09</span><span>Credit note, sound system <small>part of −119.00</small></span><b class="z">−35.70</b></li></ol>
+    </div>
+  </div>
+</div></section>
+<section class="teilen container" aria-labelledby="t2">
+  <div class="kopf"><h2 id="t2">89.90 never turns into 134.90</h2><p>Two grants, one receipt. Change one part until the brace closes.</p></div>
+  <form class="probe" data-probe data-ganz="8990" novalidate>
+    <p class="ganz"><b class="z">€89.90</b><span>Office supplies, Papier Probe e. K.</span></p>
+    <span class="klammer dreht k-mittel offen" aria-hidden="true"></span>
+    <div class="teile">
+      <p><label for="a">Federal, materials</label><input class="z" id="a" inputmode="decimal" autocomplete="off" value="89.90" aria-describedby="erg"></p>
+      <p><label for="b">City, advertising</label><input class="z" id="b" inputmode="decimal" autocomplete="off" value="45.00" aria-describedby="erg"></p>
+    </div>
+    <p class="ergebnis unklar" id="erg" role="status">€45.00 too much. Like this the receipt counts nowhere.</p>
+  </form>
+</section>
+<section class="unklarheit" aria-labelledby="t3"><div class="container">
+  <div class="kopf"><h2 id="t3">Unclear means:<br>a fact is missing</h2><p>The app tells you which one. Whether a cost is covered is decided by your funder.</p></div>
+  <figure><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="/landing/img/offen-en-390-dark.png" width="780" height="1500"><source media="(max-width: 640px)" srcset="/landing/img/offen-en-390.png" width="780" height="1500"><source media="(prefers-color-scheme: dark)" srcset="/landing/img/offen-en-dark.png"><img src="/landing/img/offen-en.png" width="1280" height="860" loading="lazy" alt="Open points in the app: four receipts do not count yet, each says what is missing"></picture></figure>
+</div></section>
+<section class="regeln" aria-labelledby="t4"><div class="container">
+  <h2 id="t4">Federal, Brandenburg and NRW rules differ</h2>
+  <table><thead><tr><td></td><th scope="col">Federal<small>ANBest-P, from 8 September 2026</small></th><th scope="col">Brandenburg<small>ANBest-P, 17 December 2025</small></th><th scope="col">North Rhine-Westphalia<small>ANBest-P, from 24 November 2026</small></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Exceed one budget line if you save on another</th><td data-land="Federal"><span>20%</span></td><td data-land="Brandenburg"><span>30%</span></td><td data-land="North Rhine-Westphalia"><span class="lang">no percentage limit</span></td></tr>
+    <tr><th scope="row">Spend money after it was paid out</th><td data-land="Federal"><span>6 weeks</span></td><td data-land="Brandenburg"><span>3 months</span></td><td data-land="North Rhine-Westphalia"><span>4 months</span></td></tr>
+    <tr><th scope="row">Keep the receipts</th><td data-land="Federal"><span>5 years</span></td><td data-land="Brandenburg"><span>10 years</span></td><td data-land="North Rhine-Westphalia"><span>5 years</span></td></tr>
+  </tbody></table>
+  <p class="fein">Extract for project funding, read on 29 December 2026; fixed sums and drawdown procedures differ. Your grant notice comes first: a template only counts once you have compared each rule with it.</p>
+  <p class="fein">Templates in version 1: federal (from 13 June 2019, 28 June 2024, 24 April 2025 and 8 September 2026), Brandenburg (17 December 2025), North Rhine-Westphalia (from 7 June 2025, 22 April 2026 and 24 November 2026), Bavaria (as of 1 June 2026) and Hesse (amended on 10 September 2026, copy at WIBank, and for older notices a copy at a ministry, as of October 2025). You enter the rules of other funders yourself.</p>
+</div></section>
+<section class="papier container" aria-labelledby="t5">
+  <figure><img src="/landing/img/nachweis.png" width="1191" height="1684" loading="lazy" alt="Printed proof of use: three budget lines, each with a brace around its receipts, 9,002.31 euros in total"></figure>
+  <div><h2 id="t5">The sheet for your funder</h2><p>Figures and list come from the same receipts. You write the report yourself. The document is in German, as funders in Germany expect it.</p><p>Many funders want their own form or portal. For those the app shows every figure to copy across.</p><p><a class="btn" href="/landing/beispiel-verwendungsnachweis.pdf">Sample PDF (German)</a></p></div>
+</section>
+<section class="excel container" aria-labelledby="t6">
+  <div class="kopf"><h2 id="t6">Your Excel list is enough to start</h2><p>One row becomes one receipt, even when two grants pay for it.</p></div>
+  <div class="blatt" tabindex="0" role="region" aria-label="Rows of an Excel list"><table><thead><tr><th scope="col">Receipt</th><th scope="col" class="breit">Paid on</th><th scope="col" class="breit">Payee</th><th scope="col" class="r">Amount</th><th scope="col" class="r">Federal materials</th><th scope="col" class="r">City equipment</th></tr></thead>
+  <tbody>
+    <tr><td>R04</td><td class="z breit">12 June 2026</td><td class="breit">Bühnentechnik Muster GmbH</td><td class="r z">1,190.00</td><td class="r z">357.00</td><td class="r z">833.00</td></tr>
+    <tr><td>R09</td><td class="z breit">2 July 2026</td><td class="breit">Bühnentechnik Muster GmbH, credit note</td><td class="r z">−119.00</td><td class="r z">−35.70</td><td class="r z">−83.30</td></tr>
+  </tbody></table></div>
+  <div class="wird"><p class="ganz"><b class="z">1,190.00</b><span>Receipt R04</span></p><span class="klammer dreht" aria-hidden="true"></span><ul><li><b class="z">357.00</b> federal</li><li><b class="z">833.00</b> city</li></ul><p class="auch">Or from DATEV postings and bank statements. Your bookkeeping stays where it is.</p></div>
+</section>
+<section class="schluss" aria-labelledby="t7"><div class="container">
+  <h2 id="t7">What is there and what is missing</h2>
+  <div class="summe">
+  <dl>
+    <div><dt>Run it yourself</dt><dd>Open source under AGPL-3.0, no licence fee. <a href="https://github.com/krautdawg/openverwendungsnachweis">View the source</a></dd></div>
+    <div><dt>Have it run for you</dt><dd><!--interest-->Planned, but cannot be booked yet. <a href="%CONTACT_URL%">Register your interest</a>%INTEREST_NOTE%<!--/interest--><!--signup-->We take care of server and backup, for €120 net (€142.80 with VAT) per organisation and year. The first 30 days are free and end by themselves. <a href="%HOSTED_SIGNUP_URL%">Create an account</a> or <a href="%CONTACT_URL%">ask a question</a><!--/signup--></dd></div>
+    <div><dt>Claude through MCP</dt><dd>Assistants read totals and prepare drafts. They see names only if you allow it. Only you can freeze a proof.</dd></div>
+    <div><dt>Not in version 1</dt><dd>EU programmes, lump sums, building projects, forms of the authorities, filing in portals. The app is not legal advice.</dd></div>
+  </dl>
+  <span class="klammer zu frueh k-gross" aria-hidden="true"></span>
+  <p class="ganz"><b>Brace closed</b><a class="btn btn--primary" href="/app/">Open the demo</a></p>
+  </div>
+</div></section>
+</main>
+<footer class="schluss fuss"><div class="container"><p>All people, grants and amounts are invented. OpenVerwendungsnachweis is an open-source project of KI Katapult, not a public authority.</p>%FOOTER%</div></footer>
+<script src="/landing/landing.js" defer></script>
+</body>
+</html>

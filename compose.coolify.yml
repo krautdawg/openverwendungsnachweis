@@ -1,0 +1,59 @@
+# Coolify (docker compose build pack): Coolify's proxy terminates TLS and routes the domain to app:3400.
+# All ${...} values are environment variables of the Coolify application. The database is reachable only inside the stack.
+services:
+  app:
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    build: .
+    restart: unless-stopped
+    # Creates the admin and test accounts when ADMIN_EMAIL etc. are set (safe to repeat), then starts the server.
+    command: ["sh", "-c", "node src/server/seed-accounts-cli.ts || true; exec node src/server/index.ts"]
+    environment:
+      DATABASE_URL: postgres://openapps:${POSTGRES_PASSWORD:?}@db:5432/openapps
+      PUBLIC_URL: ${PUBLIC_URL:?}
+      COOKIE_SECURE: "true"
+      # Coolify's proxy reaches the app over the app's own Docker network, which may lie in 10/8 or 172.16/12.
+      TRUST_PROXY: ${TRUST_PROXY:-10.0.0.0/8,172.16.0.0/12}
+      DATA_KEY: ${DATA_KEY:?}
+      SMTP_URL: ${SMTP_URL:-smtp://localhost:1025}
+      MAIL_FROM: ${MAIL_FROM:-OpenVerwendungsnachweis <noreply@example.org>}
+      DKIM_PRIVATE_KEY: ${DKIM_PRIVATE_KEY:-}
+      DKIM_SELECTOR: ${DKIM_SELECTOR:-}
+      ALLOW_INDEXING: ${ALLOW_INDEXING:-false}
+      ORGANIZATION_NAME: ${ORGANIZATION_NAME:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      TEST_EMAIL: ${TEST_EMAIL:-}
+      TEST_PASSWORD: ${TEST_PASSWORD:-}
+      # true: public demo with its own two accounts (shown on the sign-in page), reset every DEMO_RESET_HOURS
+      DEMO_MODE: ${DEMO_MODE:-false}
+      EN_HOSTS: ${EN_HOSTS:-}
+      CONTACT_URL: ${CONTACT_URL:-}
+      HOSTED_SIGNUP_URL: ${HOSTED_SIGNUP_URL:-}
+      FEEDBACK_TO: ${FEEDBACK_TO:-}
+      OPERATOR_LINE: ${OPERATOR_LINE:-}
+      GIT_SHA: ${GIT_SHA:-}
+      IMPRINT_URL: ${IMPRINT_URL:-}
+      PRIVACY_URL: ${PRIVACY_URL:-}
+      DEMO_RESET_HOURS: ${DEMO_RESET_HOURS:-24}
+    volumes: [files:/data]
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    image: postgres:18
+    # The log names a refused change, never the row it was about.
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openapps
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      POSTGRES_DB: openapps
+    # PostgreSQL 18 images keep their data under /var/lib/postgresql (not .../data).
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openapps"]
+      interval: 5s
+      retries: 30
+volumes:
+  pgdata:
+  files:

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.krautdawg/openverwendungsnachweis",
+  "title": "OpenVerwendungsnachweis",
+  "description": "Grant accounting for German associations: rules, receipts and deadlines, sums and what is unclear.",
+  "repository": { "url": "https://github.com/krautdawg/openverwendungsnachweis", "source": "github" },
+  "websiteUrl": "https://github.com/krautdawg/openverwendungsnachweis/blob/main/docs/agents.md",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{host}/mcp",
+      "variables": {
+        "host": {
+          "description": "Host name of your OpenVerwendungsnachweis installation, e.g. app.example.org. Public demo: openverwendungsnachweis.saas-killer.de",
+          "default": "openverwendungsnachweis.saas-killer.de",
+          "isRequired": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test';
+import { codeAt, currentStep } from '../src/server/auth/totp.ts';
+import { saveAdmin } from './helpers.ts';
+
+test('first run: set up the organisation, use the command palette, rename it, log out and back in', async ({ page }) => {
+  await page.goto('/app/');
+  await expect(page.getByRole('heading', { name: 'Organisation einrichten' })).toBeVisible();
+  await page.getByLabel('Name der Organisation').fill('Musterorganisation Lindenhof');
+  await page.getByLabel('Dein Name').fill('Erika Mustermann');
+  await page.getByLabel('E-Mail').fill('erika@example.org');
+  await page.getByLabel('Passwort').fill('korrekt-pferd-batterie');
+  await page.getByRole('button', { name: 'Organisation anlegen' }).click();
+
+  // The first grant comes right after the setup; the overview keeps the rest of the first steps.
+  await expect(page.getByRole('heading', { name: 'Förderung anlegen', level: 1 })).toBeVisible();
+  await page.goto('/app/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Erika');
+  await expect(page.getByText(/Als Nächstes: erste Förderung anlegen/)).toBeVisible();
+  // The second factor is recommended, calmly, as one row of the open work.
+  const hint = page.getByRole('link', { name: 'Passkey einrichten: Zweiten Faktor einrichten' });
+  await expect(hint).toBeVisible();
+
+  await page.keyboard.press('Control+k');
+  await page.getByRole('combobox', { name: 'Befehl oder Suche' }).fill('einst');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Einstellungen', level: 1 })).toBeVisible();
+
+  await page.getByRole('button', { name: /Musterorganisation Lindenhof.*bearbeiten/ }).click();
+  await page.getByLabel('Name der Organisation').fill('Lindenhof gGmbH');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: /Lindenhof gGmbH.*bearbeiten/ })).toBeVisible();
+  await expect(page.locator('.rail-org')).toContainText('Lindenhof gGmbH');
+
+  await page.getByRole('button', { name: 'Abmelden' }).click();
+  await expect(page.getByRole('heading', { name: 'Anmelden' })).toBeVisible();
+  await page.getByLabel('E-Mail').fill('erika@example.org');
+  await page.getByLabel('Passwort').fill('korrekt-pferd-batterie');
+  await page.getByRole('button', { name: 'Anmelden', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Erika');
+
+  await hint.click();
+  await expect(page.getByText('Status: nicht eingerichtet')).toBeVisible();
+  await page.getByRole('button', { name: 'Jetzt einrichten' }).click();
+  await page.getByLabel('Dein Passwort zur Bestätigung').fill('korrekt-pferd-batterie');
+  await page.getByRole('button', { name: 'Weiter' }).click();
+  const secret = (await page.locator('code.token-once').innerText()).replace(/\s+/g, '');
+  await page.getByLabel('2. Code aus der App').fill(codeAt(secret, currentStep()));
+  await page.getByRole('button', { name: 'Bestätigen' }).click();
+  await expect(page.getByText('Wiederherstellungscodes')).toBeVisible();
+  await expect(page.locator('.recovery-codes li')).toHaveCount(10);
+  await expect(page.getByText('Status: eingerichtet')).toBeVisible();
+  saveAdmin({ secret, cookies: (await page.context().cookies()).filter((c) => c.name === 'ov_session') });
+});

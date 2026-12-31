@@ -1,0 +1,19 @@
+Four receipts do not count yet
+
+Hello Jale,
+
+Some facts are missing in your two grants. Until they are there, these receipts are in no proof of use:
+
+€813.23 still open:
+- R06: €45.00 too much assigned
+- R07: payment date missing
+- R08: paid after the grant period
+- R10: possible duplicate
+
+The proof of use for the federal grant is due on 30 June 2027 at the latest. It may be earlier, because the completion date is not recorded. No deadline is recorded for the city grant.
+
+View open points: https://openverwendungsnachweis.example/app/offen?lang=en
+
+This e-mail belongs to Sommerbühne Beispielstadt e. V. Payees and files are only in the app. You can set reminders in your profile.
+
+OpenVerwendungsnachweis

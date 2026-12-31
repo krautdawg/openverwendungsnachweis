@@ -1,0 +1,111 @@
+/* Pages of receipts, open points and income. Brace, split and rows of open points come from ../shared/vn.css. */
+.beleg { display: grid; gap: var(--s-6); }
+.beleg .aufteilung { margin-top: var(--s-4); }
+.beleg .block > .block { margin-top: var(--s-4); max-width: 640px; }
+.felder { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); margin-top: var(--s-4); align-items: start; }
+.sorten { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); margin: var(--s-3) 0 0; padding: 0; border: 0; }
+.vn .check { min-height: 44px; font-size: var(--text-md); }
+.vn .check input, .haken input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+/* On the line of its text: 24px high, the box 20. */
+.vn .check input { margin-top: 2px; }
+.vn h2.klein { font-size: var(--text-lg); letter-spacing: 0; }
+.vn fieldset.teil { min-width: 0; margin: 0; padding: 0; border: 0; align-items: start; }
+.teil .wohin { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-3); }
+.teil .weg { margin-top: calc(1.4em + var(--s-1)); }
+.teile .acts { align-items: center; }
+.teile .segmented { align-items: stretch; min-height: 48px; }
+.teile .segmented button { min-height: 42px; }
+.teil .hint:empty { display: none; }
+.aufteilung .fertig .field { max-width: 480px; }
+.ergebnis { min-height: 1.5em; }
+
+/* Papers: a place to drop, with buttons for everybody who cannot */
+.papiere { display: grid; gap: var(--s-3); justify-items: start; padding: var(--s-4); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+.papiere[data-over] { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
+.papiere li { padding-block: var(--s-1); overflow-wrap: anywhere; }
+.papiere .linklike { min-height: 32px; margin-left: var(--s-2); }
+.foto { display: none; }
+@media (pointer: coarse) { .foto { display: inline-flex; } }
+
+.mehr > summary { min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Every fold in these pages opens with the same plus; drawn, so that no underline runs through it. */
+.vn details > summary { display: flex; align-items: center; gap: var(--s-2); width: fit-content; list-style: none; }
+.vn details > summary::-webkit-details-marker { display: none; }
+.vn details > summary::before { content: ''; flex: none; width: 12px; height: 12px; background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 2px 100% no-repeat; }
+.vn details[open] > summary::before { background-size: 100% 2px, 0 0; }
+.mehr > .form { max-width: 480px; margin-top: var(--s-3); }
+
+/* Notes and points above a receipt */
+.meldung { font-weight: 700; }
+.meldung:not(:empty) { margin-bottom: var(--s-5); }
+.meldung a { font-weight: 400; }
+.hinweis { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); max-width: 75ch; padding-block: var(--s-3); border-block: 1px solid var(--line-strong); margin-bottom: var(--s-5); }
+.punkte { margin-bottom: var(--s-6) !important; }
+.punkte li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-5); min-height: 56px; max-width: 800px; padding-block: var(--s-2); border-bottom: 1px solid var(--line); }
+.punkte li > span { flex: 1 1 16rem; }
+.anteile { display: grid; width: 100%; }
+.anteile li { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.anteile li:first-child { border-top: 0; }
+
+/* Open points */
+.filter-eins { max-width: 360px; margin-bottom: var(--s-5); }
+div.gruppe + .gruppe { margin-top: var(--s-7); }
+.gruppe-name { padding-bottom: var(--s-2); border-bottom: 1px solid var(--line-strong); font-weight: 700; }
+.gruppe .offene { margin-top: var(--s-4); }
+.offene li > small { text-align: left; }
+.sammeln { align-items: center; justify-content: space-between; margin-top: var(--s-4); }
+.spaeter { border-top: 1px solid var(--line-strong); margin-top: var(--s-3) !important; }
+.spaeter li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 6.5rem 11.5rem; gap: var(--s-2) var(--s-4); align-items: center; padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.spaeter li > b { text-align: right; }
+.spaeter small { color: var(--ink-2); }
+.haken { display: grid; place-items: center start; min-width: 44px; min-height: 44px; cursor: pointer; }
+.loesen { display: grid; gap: var(--s-4); }
+.vergleich-beleg { padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); }
+
+/* Lists */
+.kopf, div.summe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.kopf { margin-bottom: var(--s-4); }
+div.summe { margin-bottom: var(--s-3); }
+.filter { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s-3) var(--s-4); align-items: start; margin-bottom: var(--s-4); }
+.filter .mehr { grid-column: 1 / -1; }
+.filter .mehr .filter { margin-top: var(--s-2); }
+.filter .search { flex: none; max-width: none; }
+p.leer { max-width: 65ch; padding-block: var(--s-4); color: var(--ink-2); }
+.belege :is(th, td) { padding: var(--s-3) var(--s-4) var(--s-3) 0; border-top: 1px solid var(--line); line-height: 1.4; }
+.belege thead th { padding-block: 0 var(--s-2); border: 0; color: var(--ink-2); font-size: var(--text-xs); }
+.belege tbody th { min-width: 8.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.belege tbody th small { color: var(--ink-2); font-weight: 400; }
+.belege th .linklike { color: var(--ink); font-weight: 700; text-align: left; }
+.belege :is(th, td).r { padding-right: 0; text-align: right; font-weight: 700; }
+.belege .wo { font-size: var(--text-sm); }
+.belege .wo span { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); }
+.belege .stand { width: 22%; font-size: var(--text-sm); }
+.belege thead th.r { font-weight: 400; }
+.belege tr[data-state='open'] td.r, .belege tr[data-state='left_out'] td.r { color: var(--ink-2); font-weight: 400; }
+.belege + .acts { margin-top: var(--s-4); }
+
+@media (min-width: 1100px) { .filter > .suche { grid-column: span 2; } }
+@media (max-width: 960px) { .felder { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Between phone and desktop: no room for project, line and amount side by side, nor for a button beside a sentence. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .teil .wohin { grid-auto-flow: row; }
+  .offene li { grid-template-columns: minmax(0, 1fr) auto; }
+  .offene li > :is(.btn, small) { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 760px) {
+  .felder { grid-template-columns: minmax(0, 1fr); }
+  .teil .wohin { grid-column: 1 / -1; grid-auto-flow: row; }
+  .beleg .acts > .btn-primary, .summe .btn, .kopf .btn { width: 100%; }
+  .spaeter li { grid-template-columns: 32px minmax(0, 1fr) auto; align-items: start; }
+  .haken { min-width: 32px; place-items: start; }
+  .spaeter li > :is(.btn, small) { grid-column: 2 / -1; }
+  .belege, .belege tbody { display: block; }
+  .belege thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* One receipt: number, day and amount in the first row, then what it was, where it stands. */
+  .belege tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--s-3); padding-block: var(--s-3); border-top: 1px solid var(--line-strong); }
+  .belege tbody :is(th, td) { padding: 0; border: 0; }
+  .belege td.r { grid-row: 1; grid-column: 3; }
+  .belege tbody th, .belege .wo, .belege .stand { grid-column: 1 / -1; width: auto; }
+  .belege .tag { color: var(--ink-2); }
+  .belege tbody th { padding-block: var(--s-1); }
+}

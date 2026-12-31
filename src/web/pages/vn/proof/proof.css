@@ -1,0 +1,68 @@
+/* Proof of use and papers (lane l4). Rows and lines as in vn.css; only what these two tabs add. */
+.nw { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+.nw > h2, .nw-block > h4 { margin: 0; }
+.nw h3 { font-size: 1.75rem; line-height: 1.2; }
+.nw h4 { margin: 0; font-size: var(--text-xl); line-height: 1.25; }
+.nw h4 label { font: inherit; }
+.nw h5 { margin: 0; font-size: var(--text-lg); line-height: 1.3; letter-spacing: 0; }
+.nw .plan > li { align-items: center; }
+/* Amounts of every line stand in one column, whatever is in the rows. */
+.nw .plan table { table-layout: fixed; }
+.nw .plan .r { width: 7rem; text-align: right; }
+.nw h3 + .muted, .nw h4 + .muted, .nw h4 + .textarea, .nw h4 + .nw-text { margin-top: var(--s-2); }
+.nw .plan + h4 { margin-top: var(--s-7); }
+.nw-zahlen { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.nw-zahlen + h4 { margin-top: var(--s-6); }
+.nw-doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+.nw-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--s-4) var(--s-6); }
+.nw-leer, .nw-kopf > div:first-child { max-width: 65ch; }
+.nw .btn { gap: var(--s-2); }
+.nw-fassungen { border-top: 1px solid var(--line); max-width: 48rem; }
+.nw-fassungen li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); }
+.nw-fassungen a[aria-current] { color: var(--ink); font-weight: 700; text-decoration: none; }
+.nw-fassungen span { color: var(--ink-2); font-size: var(--text-sm); }
+.nw-form { display: grid; gap: var(--s-4); max-width: 40rem; }
+.nw-form .actions-row { margin-top: 0; }
+.nw-tage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); align-items: start; }
+.nw-block { margin-top: var(--s-5); }
+.nw-block > .muted, .nw-text { max-width: 65ch; }
+.nw-block legend { padding: 0; }
+.nw-block legend + .muted { margin-block: var(--s-2) var(--s-3); }
+.nw-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.nw-erl { grid-column: 3; margin-top: var(--s-3); max-width: 65ch; }
+.nw-bericht { min-height: 16rem; max-width: 75ch; line-height: 1.5; }
+.nw-block.field { max-width: 75ch; }
+.nw-block.wahl { max-width: 60rem; margin-bottom: 0; }
+.nw summary { min-height: 48px; cursor: pointer; font-weight: 700; }
+.nw details.nw-block > summary { font-size: var(--text-lg); }
+.vn .nw-liste { margin-top: var(--s-4); max-width: 60rem; }
+.nw-liste li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--s-4); align-items: baseline; padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.nw-liste li > span > span { display: block; }
+.nw-liste small { color: var(--ink-2); }
+.nw-stand { min-height: 1.5em; margin: 0; color: var(--ink-2); font-size: var(--text-sm); }
+.nw-schluss { padding-block: var(--s-5); border-block: 1px solid var(--line-strong); }
+.nw-schluss:has(+ .nw-zahlen) { padding-bottom: 0; border-bottom: 0; }
+.nw-schluss > p { margin-top: var(--s-2); max-width: 65ch; }
+.nw .nw-offen { margin: var(--s-2) 0 0; padding-left: var(--s-5); list-style: disc; }
+.nw-offen li { padding-block: var(--s-1); }
+.nw-zahlenliste { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--s-5) var(--s-6); margin-top: var(--s-4); }
+.nw-zahlenliste h5 { margin-bottom: var(--s-2); }
+.nw-zahlenliste + p { min-height: 1.5em; margin-block: var(--s-3); }
+.nw-zahlenliste li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--s-2); align-items: center; min-height: 48px; border-top: 1px solid var(--line); }
+.nw-summe code { overflow-wrap: anywhere; font-size: var(--text-xs); }
+.nw-grenze + .nw-grenze { margin-top: var(--s-2); }
+.nw-ende { margin-block: var(--s-4) var(--s-2); font-stretch: var(--eng); font-size: var(--text-lg); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .nw .plan > li { align-items: start; }
+  .nw-erl { grid-column: 1; }
+  .nw .uebersicht td:last-child { grid-column: auto; }
+  .nw .plan .r { width: 5.5rem; }
+  .nw-zahlen { grid-template-columns: minmax(0, 1fr); }
+  .nw-zahlen > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); padding-inline: 0; border-left: 0; }
+  .nw-zahlen > div + div { border-top: 1px solid var(--line); }
+  .nw-zahlen dd { text-align: right; }
+  .nw-fassungen li { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: var(--s-3); }
+  .nw-tage { grid-template-columns: minmax(0, 1fr); }
+  .nw-liste li { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
+}

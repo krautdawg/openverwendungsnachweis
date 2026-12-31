@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08"><BkToCstmrStmt><GrpHdr><MsgId>BEISPIEL-1</MsgId><CreDtTm>2026-08-01T08:00:00</CreDtTm></GrpHdr><Stmt><Id>BEISPIEL-1</Id><Acct><Id><IBAN>DE00000000000000000000</IBAN></Id></Acct>
+<Ntry><Amt Ccy="EUR">2380.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><Sts><Cd>BOOK</Cd></Sts><BookgDt><Dt>2026-05-20</Dt></BookgDt><ValDt><Dt>2026-05-20</Dt></ValDt><NtryDtls><TxDtls><RltdPties><Cdtr><Pty><Nm>Jörg Beispiel</Nm></Pty></Cdtr></RltdPties><RmtInf><Ustrd>Honorar Workshopleitung R03</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
+<Ntry><Amt Ccy="EUR">1190.00</Amt><CdtDbtInd>DBIT</CdtDbtInd><Sts><Cd>BOOK</Cd></Sts><BookgDt><Dt>2026-06-12</Dt></BookgDt><ValDt><Dt>2026-06-12</Dt></ValDt><NtryDtls><TxDtls><RltdPties><Cdtr><Pty><Nm>Bühnentechnik Muster GmbH</Nm></Pty></Cdtr></RltdPties><RmtInf><Ustrd>RE 2026-118 Tonanlage</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
+<Ntry><Amt Ccy="EUR">119.00</Amt><CdtDbtInd>CRDT</CdtDbtInd><Sts><Cd>BOOK</Cd></Sts><BookgDt><Dt>2026-07-02</Dt></BookgDt><ValDt><Dt>2026-07-02</Dt></ValDt><NtryDtls><TxDtls><RltdPties><Dbtr><Pty><Nm>Bühnentechnik Muster GmbH</Nm></Pty></Dbtr></RltdPties><RmtInf><Ustrd>Gutschrift zu RE 2026-118</Ustrd></RmtInf></TxDtls></NtryDtls></Ntry>
+</Stmt></BkToCstmrStmt></Document>

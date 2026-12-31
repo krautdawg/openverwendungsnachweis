@@ -1,0 +1,167 @@
+/* Parts shared by the pages of this product: the brace (DESIGN.md), figures, rows of open points, plan and split.
+   A lane adds what only its pages need in a file of its own folder. */
+.z { font-stretch: var(--eng); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.unklar { color: var(--warn); font-weight: 700; }
+.ausser { color: var(--danger); font-weight: 700; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 48px; color: inherit; font-family: var(--font-display); font-stretch: var(--eng); font-size: var(--text-lg); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; text-decoration: none; }
+.mark { flex: none; width: 28px; height: 28px; fill: currentColor; }
+.vn :is(ol, ul, dl, dd) { margin: 0; padding: 0; list-style: none; }
+.vn table { width: 100%; border-collapse: collapse; }
+.vn :is(th, td) { padding: 0; text-align: left; font-weight: 400; vertical-align: baseline; }
+.vn small { display: block; font-size: var(--text-xs); line-height: 1.4; }
+
+/* A heading and the sentence right below it. */
+:is(.vn, .einst) h2 + p.muted { margin-top: var(--s-2); }
+/* The five tabs of a grant fit on a phone. */
+@media (max-width: 767px) { .vn .subnav { gap: 0; } .vn .subnav a { padding-inline: var(--s-2); } }
+
+/* The brace. The point (left, or top when it lies) touches the whole, the arms span the parts.
+   --k width of the brace, a multiple of 8 so that every edge falls on a pixel; --p place of the point along its length, 0 to 1.
+   Masks, so any height works and the colour is a token. */
+:root {
+  --kl-oben: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M37.5 100V52C37.5 18 60 0 100 0V12.5C68 12.5 50 26 50 52V100Z'/%3E%3C/svg%3E");
+  --kl-unten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M37.5 0V48C37.5 82 60 100 100 100V87.5C68 87.5 50 74 50 48V0Z'/%3E%3C/svg%3E");
+  --kl-spitze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M37.5 0V28C37.5 56 26 68.75 0 68.75V81.25C26 81.25 37.5 94 37.5 122V150H50V122C50 98 42 79 18 75C42 71 50 52 50 28V0Z'/%3E%3C/svg%3E");
+  --kl-links: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 37.5H52C18 37.5 0 60 0 100H12.5C12.5 68 26 50 52 50H100Z'/%3E%3C/svg%3E");
+  --kl-rechts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 37.5H48C82 37.5 100 60 100 100H87.5C87.5 68 74 50 48 50H0Z'/%3E%3C/svg%3E");
+  --kl-krone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 100' preserveAspectRatio='none'%3E%3Cpath d='M0 37.5H28C56 37.5 68.75 26 68.75 0H81.25C81.25 26 94 37.5 122 37.5H150V50H122C98 50 79 42 75 18C71 42 52 50 28 50H0Z'/%3E%3C/svg%3E");
+  --kl-voll: linear-gradient(var(--plate-ink), var(--plate-ink));
+}
+.klammer { --k: 24px; --p: 0.5; --arm: calc(var(--k) * 0.125); --achse: calc(var(--k) * 0.375); --takt: calc(var(--k) * 0.25); --luft: calc(var(--k) * 0.5);
+  --a1: calc(var(--p) * 100% - var(--k) * 1.75 + 2px); --a2: calc((1 - var(--p)) * 100% - var(--k) * 1.75 + 2px); --ort: calc(var(--p) * 100% + (var(--p) * 1.5 - 0.75) * var(--k));
+  --ende: var(--kl-unten); --strich: var(--kl-voll);
+  display: block; flex: none; align-self: stretch; width: var(--k); min-height: calc(var(--k) * 3.5); background: var(--klammer);
+  mask-repeat: no-repeat;
+  mask-image: var(--kl-oben), var(--kl-voll), var(--kl-spitze), var(--strich), var(--ende);
+  mask-size: var(--k) var(--k), var(--arm) var(--a1), var(--k) calc(var(--k) * 1.5), var(--arm) var(--a2), var(--k) var(--k);
+  mask-position: 0 0, left var(--achse) top calc(var(--k) - 1px), left 0 top var(--ort), left var(--achse) bottom calc(var(--k) - 1px), left 0 bottom 0;
+  --lg-bild: var(--kl-links), var(--kl-voll), var(--kl-krone), var(--strich), var(--ende);
+  --lg-mass: var(--k) var(--k), var(--a1) var(--arm), calc(var(--k) * 1.5) var(--k), var(--a2) var(--arm), var(--k) var(--k);
+  --lg-ort: 0 0, left calc(var(--k) - 1px) top var(--achse), left var(--ort) top 0, right calc(var(--k) - 1px) top var(--achse), right 0 top 0; }
+/* Open: a part is unclear or too much. The second arm breaks into dashes and has no end. Six widths high, so that two dashes always show */
+.klammer.offen { min-height: calc(var(--k) * 6); --ende: none; --strich: repeating-linear-gradient(to bottom, var(--plate-ink) 0 var(--takt), transparent 0 var(--luft)); }
+.klammer.zu { transform: scaleX(-1); }
+.klammer.liegt { --ende: var(--kl-rechts); width: 100%; height: var(--k); min-height: 0; mask-image: var(--lg-bild); mask-size: var(--lg-mass); mask-position: var(--lg-ort); }
+/* Lies down on narrow screens: whole above, parts below. .frueh does so earlier, where three levels stand side by side */
+@media (max-width: 760px) {
+  .klammer.dreht { --ende: var(--kl-rechts); width: 100%; height: var(--k); min-height: 0; mask-image: var(--lg-bild); mask-size: var(--lg-mass); mask-position: var(--lg-ort); }
+  .klammer.dreht.offen { --ende: none; --strich: repeating-linear-gradient(to right, var(--plate-ink) 0 var(--takt), transparent 0 var(--luft)); }
+}
+@media (max-width: 960px) {
+  .klammer.frueh { --ende: var(--kl-rechts); width: 100%; height: var(--k); min-height: 0; mask-image: var(--lg-bild); mask-size: var(--lg-mass); mask-position: var(--lg-ort); }
+}
+
+/* Figures and rows */
+.ganz { display: grid; align-content: center; gap: var(--s-1); }
+.ganz b { font-family: var(--font-display); font-size: 2.25rem; line-height: 1.05; letter-spacing: -0.02em; }
+.ganz span { color: var(--ink-2); }
+
+/* Open points */
+.offene { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 0 var(--s-5); margin-top: var(--s-6); }
+.offene .klammer { --k: 32px; }
+.offene ol { align-self: center; }
+.offene li { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 11.5rem; gap: var(--s-2) var(--s-5); align-items: center; padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.offene li:first-child { border-top: 0; }
+.offene h2 { font-size: var(--text-lg); line-height: 1.3; letter-spacing: 0; }
+.offene small { color: var(--ink-2); }
+.offene li > b { font-size: var(--text-lg); text-align: right; }
+.aussagen, .grenzen { margin-top: var(--s-8); }
+.aussagen table, .grenzen table { margin-top: var(--s-4); table-layout: fixed; }
+.aussagen th, .aussagen td, .grenzen th, .grenzen td { padding: var(--s-3) var(--s-5) var(--s-3) 0; border-top: 1px solid var(--line); vertical-align: top; }
+.aussagen thead th, .grenzen thead th { padding-block: 0 var(--s-2); border: 0; color: var(--ink-2); font-size: var(--text-xs); }
+.aussagen tbody th, .grenzen tbody th { font-weight: 700; }
+.aussagen thead th:first-child, .grenzen thead th:first-child { width: 24%; }
+
+/* One grant: plan on the left, receipts on the right, a brace between */
+.zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--s-6); border-block: 1px solid var(--line-strong); }
+.zahlen > div { padding: var(--s-3) var(--s-4); border-left: 1px solid var(--line); }
+.zahlen > div:first-child { padding-left: 0; border-left: 0; }
+.zahlen dt { color: var(--ink-2); font-size: var(--text-xs); }
+.zahlen dd { font-size: var(--text-xl); font-weight: 700; }
+.zahlen small { font-weight: 400; white-space: normal; }
+.plan > li { display: grid; grid-template-columns: 236px auto minmax(0, 1fr); gap: 0 var(--s-4); align-items: center; padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+.plan .klammer { --k: 24px; }
+.plan .gross { font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.plan .meta { white-space: normal; }
+.plan td { padding: var(--s-2) var(--s-3) var(--s-2) 0; font-size: var(--text-sm); line-height: 1.35; }
+.plan td:last-child { padding-right: 0; font-weight: 700; }
+.plan .nr { width: 3.25rem; }
+.plan .tag { width: 6.5rem; color: var(--ink-2); }
+.plan .offen-z td:last-child { color: var(--ink-2); font-weight: 400; }
+
+/* Head of a grant */
+.zurueck { display: inline-flex; align-items: center; gap: var(--s-1); min-height: 32px; margin-bottom: var(--s-2); }
+
+/* Overview: one row per project */
+.uebersicht table { margin-top: var(--s-4); }
+.uebersicht :is(th, td) { padding: var(--s-3) var(--s-5) var(--s-3) 0; border-top: 1px solid var(--line); }
+.uebersicht thead th { padding-block: 0 var(--s-2); border: 0; color: var(--ink-2); font-size: var(--text-xs); }
+.uebersicht tbody th { font-weight: 700; }
+.uebersicht tbody th small { color: var(--ink-2); font-weight: 400; }
+.uebersicht :is(th, td).r { text-align: right; }
+.uebersicht :is(th, td):last-child { padding-right: 0; }
+.uebersicht p { margin-top: var(--s-3); }
+
+/* A few choices with an explanation each: receipts to pick, what agents may read */
+.wahl { min-width: 0; margin: var(--s-3) 0; padding: 0; border: 0; }
+.wahl label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s-3); align-items: baseline; min-height: 48px; margin: 0; padding-block: var(--s-3); border-top: 1px solid var(--line); font-weight: 400; cursor: pointer; }
+.wahl label:last-of-type { border-bottom: 1px solid var(--line); }
+.wahl legend { padding: 0 0 var(--s-2); font-size: var(--text-sm); font-weight: 700; }
+.wahl input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); align-self: start; }
+.wahl small { display: block; color: var(--ink-2); font-size: var(--text-xs); line-height: 1.4; }
+.wahl:disabled label { cursor: default; }
+.einst { display: grid; gap: var(--s-7); max-width: 75ch; }
+.einst .check { align-items: flex-start; padding-block: var(--s-3); }
+.einst .check input { flex: none; width: 20px; height: 20px; }
+
+/* One receipt and its parts */
+.aufteilung { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: var(--s-5); align-items: center; margin-top: var(--s-6); }
+.aufteilung .klammer { --k: 32px; }
+.aufteilung .ganz b { font-size: 3rem; }
+.teile { display: grid; gap: var(--s-4); justify-items: start; }
+.teil { display: grid; grid-template-columns: minmax(0, 1fr) 10rem auto; gap: var(--s-3); align-items: end; width: 100%; }
+.teil input { font-weight: 700; text-align: right; }
+.weg { padding-inline: var(--s-3); }
+.fertig { grid-column: 3; display: grid; gap: var(--s-4); }
+.ergebnis { font-size: var(--text-lg); font-weight: 700; min-height: 1.5em; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.angaben { margin-top: var(--s-8); }
+.angaben dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s-5); margin-top: var(--s-4); }
+.angaben dl > div { padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.angaben dt { color: var(--ink-2); font-size: var(--text-xs); }
+.angaben dd a { display: inline-flex; align-items: center; gap: var(--s-1); }
+
+@media (max-width: 760px) {
+  .offene, .aufteilung, .teile { grid-template-columns: minmax(0, 1fr); }
+  .offene, .aufteilung { gap: var(--s-3); }
+  .ganz { justify-items: center; text-align: center; }
+  .offene .klammer, .aufteilung .klammer { --k: 24px; }
+  .offene li { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding-block: var(--s-4); }
+  .offene li .btn { grid-column: 1 / -1; }
+  .fertig { grid-column: 1; }
+  .teil { grid-template-columns: minmax(0, 1fr) auto; }
+  .teil p:first-of-type { grid-column: 1 / -1; }
+  .teil + .teil { padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .teile { justify-items: stretch; }
+  .zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zahlen > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .zahlen > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .plan > li { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .pos-kopf { display: grid; justify-items: center; text-align: center; }
+  .plan .tag { width: 5.75rem; }
+  .plan .nr { width: 2.75rem; }
+  .aussagen table, .grenzen table, .aussagen tbody, .grenzen tbody, .aussagen tr, .grenzen tr, .aussagen td, .grenzen td, .aussagen tbody th, .grenzen tbody th { display: block; width: auto; }
+  .aussagen thead, .grenzen thead { display: none; }
+  .aussagen tr, .grenzen tr { padding-block: var(--s-4); border-top: 1px solid var(--line-strong); }
+  .aussagen tbody th, .aussagen td, .grenzen tbody th, .grenzen td { padding: 0 0 var(--s-2); border: 0; }
+  .aussagen tbody th, .grenzen tbody th { font-size: var(--text-lg); }
+  .aussagen td::before, .grenzen td::before { content: attr(data-l); display: block; color: var(--ink-2); font-size: var(--text-xs); }
+  .uebersicht thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .uebersicht table, .uebersicht tbody { display: block; }
+  .uebersicht tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-4); padding-block: var(--s-4); border-top: 1px solid var(--line-strong); }
+  .uebersicht tbody :is(th, td), .uebersicht td.r { padding: 0; border: 0; text-align: left; }
+  .uebersicht tbody th, .uebersicht td:last-child { grid-column: 1 / -1; }
+  .uebersicht td::before { content: attr(data-l); display: block; color: var(--ink-2); font-size: var(--text-xs); font-weight: 400; }
+  .angaben dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .angaben dd { overflow-wrap: anywhere; }
+}

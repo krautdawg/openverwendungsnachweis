@@ -1,0 +1,20 @@
+{
+  "name": "openverwendungsnachweis",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to an OpenVerwendungsnachweis installation over MCP (OAuth sign-in, no token in any file) and adds skills to check a grant before its proof of use and to enter a receipt as a draft.",
+  "author": {
+    "name": "OpenVerwendungsnachweis",
+    "url": "https://github.com/krautdawg/openverwendungsnachweis"
+  },
+  "homepage": "https://github.com/krautdawg/openverwendungsnachweis/blob/main/docs/agents.md",
+  "repository": "https://github.com/krautdawg/openverwendungsnachweis",
+  "license": "AGPL-3.0-only",
+  "userConfig": {
+    "instance_url": {
+      "type": "string",
+      "title": "Adresse Deiner Installation",
+      "description": "Die Adresse, unter der Deine Organisation die App betreibt, z. B. https://app.example.org (ohne /mcp).",
+      "required": true
+    }
+  }
+}

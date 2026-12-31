@@ -1,0 +1,11 @@
+Beleg;Zahlung am;Rechnung vom;Empfänger;Zweck;Betrag;Bund 1 Personal;Bund 2 Honorare;Bund 3 Sachkosten;Stadt 1 Technik;Stadt 2 Werbung;Bemerkung
+R01;15.03.2026;15.03.2026;Käthe Müster;Gehalt März mit Abgaben;3.000,00;3.000,00;;;;;
+R02;15.04.2026;15.04.2026;Käthe Müster;Gehalt April mit Abgaben;3.100,00;3.100,00;;;;;
+R03;20.05.2026;12.05.2026;Jörg Beispiel;Honorar Workshopleitung;2.380,00;;2.380,00;;;;
+R04;12.06.2026;02.06.2026;Bühnentechnik Muster GmbH;Miete Tonanlage;1.190,00;;;357,00;833,00;;30 % Bund, 70 % Stadt, nach Einsatztagen
+R05;01.07.2026;25.06.2026;Druckhaus Muster GmbH;Plakate;333,33;;;111,11;;222,22;ein Drittel, zwei Drittel
+R06;28.06.2026;28.06.2026;Papier Probe e. K.;Bürobedarf;89,90;;;89,90;;45,00;
+R07;;10.07.2026;Zeltverleih Fiktiv;Pavillon;240,00;;;;240,00;;Kontoauszug fehlt
+R08;15.01.2027;20.12.2026;Druckhaus Muster GmbH;Dokumentation;150,00;;;150,00;;;
+R09;02.07.2026;02.07.2026;Bühnentechnik Muster GmbH;Gutschrift Tonanlage;-119,00;;;-35,70;-83,30;;zu R04
+R10;01.07.2026;25.06.2026;Druckhaus Muster GmbH;Plakate Sommerfest;333,33;;;;;100,00;

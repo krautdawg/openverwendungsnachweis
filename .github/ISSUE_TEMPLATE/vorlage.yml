@@ -1,0 +1,29 @@
+name: Regelvorlage neu oder veraltet
+description: Es gibt eine neue Fassung der ANBest-P, eine Vorlage fehlt oder ein Wert stimmt nicht. (English is fine, too.)
+title: "[Vorlage]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Die Vorlagen pflegt die Community. Wir prüfen jeden Wert am amtlichen Text, bevor er in die App kommt. Bitte keinen echten Bescheid anhängen.
+  - type: input
+    id: foerderer
+    attributes:
+      label: Welcher Förderer und welche Fassung?
+      placeholder: z. B. Land Sachsen, ANBest-P, Fassung vom …
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link zum amtlichen Text
+      placeholder: https://…
+    validations:
+      required: true
+  - type: textarea
+    id: werte
+    attributes:
+      label: Was ist neu oder falsch?
+      description: Am besten je Wert mit Nummer und Zitat, zum Beispiel Überschreitung, Frist für den Nachweis, Inventar, Aufbewahrung.
+    validations:
+      required: true

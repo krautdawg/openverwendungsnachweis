@@ -1,0 +1,27 @@
+name: Wunsch oder Frage
+description: Etwas fehlt, ist umständlich oder unklar. (English is fine, too.)
+title: "[Wunsch]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Worum geht es?
+      description: Was ist heute umständlich, unklar oder nicht möglich?
+    validations:
+      required: true
+  - type: input
+    id: foerderer
+    attributes:
+      label: Geht es um einen bestimmten Förderer oder ein Formular?
+      description: Freiwillig. Am besten mit Link zu den öffentlichen Bedingungen. Bitte keinen echten Bescheid anhängen.
+      placeholder: z. B. Stiftung, Stadt, Land; Name des Formulars
+  - type: textarea
+    id: loesung
+    attributes:
+      label: Wie sollte es funktionieren?
+  - type: textarea
+    id: herkunft
+    attributes:
+      label: Wie hast Du uns gefunden, und was nutzt Du heute?
+      description: Freiwillig. Zum Beispiel Suche, Zeitung, Empfehlung; Papier, Excel oder ein anderes Programm.

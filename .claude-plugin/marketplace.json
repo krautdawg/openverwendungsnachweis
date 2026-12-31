@@ -1,0 +1,17 @@
+{
+  "name": "openverwendungsnachweis",
+  "owner": {
+    "name": "OpenVerwendungsnachweis",
+    "url": "https://github.com/krautdawg/openverwendungsnachweis"
+  },
+  "metadata": {
+    "description": "OpenVerwendungsnachweis: open-source grant accounting for associations in Germany."
+  },
+  "plugins": [
+    {
+      "name": "openverwendungsnachweis",
+      "source": "./plugins/openverwendungsnachweis",
+      "description": "Connects Claude Code to an OpenVerwendungsnachweis installation over MCP (OAuth sign-in). Skills: check a grant before its proof of use, enter a receipt as a draft."
+    }
+  ]
+}

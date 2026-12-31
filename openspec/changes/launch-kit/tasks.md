@@ -1,0 +1,5 @@
+- [x] Launch kit files and `tests/launchKit.test.ts`
+- [x] `HOSTED_SIGNUP_URL` in the landing slot, `tests/landing.test.ts`
+- [x] `OPERATOR_CONTENT_EXPORT`, `tests/multitenant.test.ts`
+- [x] Feedback button and `POST /feedback`, `tests/feedback.test.ts`, `e2e/82-feedback.spec.ts`
+- [x] `docs/BUILDING-A-PRODUCT.md` sections "Launch kit" and "Hosted edition", `docs/operations.md`, compose files

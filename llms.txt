@@ -1,0 +1,26 @@
+# OpenVerwendungsnachweis
+
+> Open-source web app (AGPL-3.0-only) for associations and other small organisations in Germany that receive grants and have to account for them. It keeps the approved budget, receipts and income of each grant, applies the limits and deadlines the user entered from the grant notice, and produces the proof of use (Verwendungsnachweis) as PDF and XLSX. When a fact is missing it says "unclear" and names it. Self-hosted with Docker and PostgreSQL. It files nothing with a funder, does not decide whether a cost is covered and gives no legal advice.
+
+App and guides are in German and English; the proof itself is in German. It is for the recipient of the money, not for the funder. A receipt shared by several grants never counts for more than was paid. Templates prefill the rules for the federal government (ANBest-P, four versions), Brandenburg, North Rhine-Westphalia, Bavaria and Hesse; a value counts only after the user has compared it with the notice. Other funders are entered by hand. Imports: CSV, XLSX, ODS, CAMT.053, DATEV Buchungsstapel. Not covered: EU programmes, lump sums, building projects, institutional funding, interest, forms of the authorities, filing in portals, searching for grants, writing applications.
+
+## Guides
+
+- [Anleitung (Deutsch)](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/anleitung.md): the whole user guide in one file: setup, rules, receipts, open points, deadlines, proof, roles, error messages with limits, terms, what the app does not do
+- [User guide (English)](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/guide.md): the same guide in English, with the German terms
+- [Regeln und Vorlagen](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/regeln.md): rules of the grant notice and the sources of the templates (German)
+- [Dateien einlesen](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/einlesen.md): file formats and limits of the import (German)
+
+## For AI assistants
+
+- [Connecting agents (MCP)](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/agents.md): how to connect Claude and other clients, and what the board releases
+- [Tools of the MCP server](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/tools.md): every operation an assistant can call, generated from the code
+- [Skill](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/plugins/openverwendungsnachweis/skills/openverwendungsnachweis/SKILL.md): how an agent works with the app and talks about its answers
+
+## Optional
+
+- [README](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/README.md): features, demo, installation
+- [Operations](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/operations.md): settings, backup, restore, updates (German)
+- [Full export](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/export-schema.md): what the ZIP with all data holds
+- [Release notes](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/docs/releases/v0.1.0.md): what version 0.1.0 has and what is missing
+- [Rules for changes to the code](https://raw.githubusercontent.com/krautdawg/openverwendungsnachweis/main/AGENTS.md): for contributors (German)

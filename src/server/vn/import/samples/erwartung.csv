@@ -1,0 +1,11 @@
+Stand;Förderung;Position;Plan;Ist;Belege
+1;Bund;1 Personal;6000,00;6100,00;R01 R02
+1;Bund;2 Honorare;2000,00;2380,00;R03
+1;Bund;3 Sachkosten;1000,00;432,41;R04 R05 R09
+1;Stadt;1 Technik;1500,00;749,70;R04 R09
+1;Stadt;2 Werbung;500,00;222,22;R05
+2;Bund;1 Personal;6000,00;6100,00;R01 R02
+2;Bund;2 Honorare;2000,00;2380,00;R03
+2;Bund;3 Sachkosten;1000,00;522,31;R04 R05 R06 R09
+2;Stadt;1 Technik;1500,00;989,70;R04 R07 R09
+2;Stadt;2 Werbung;500,00;222,22;R05

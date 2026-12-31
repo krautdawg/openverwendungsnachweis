@@ -1,0 +1,68 @@
+/* Reading a file (DESIGN.md: rows and lines, no cards; the brace around what a file adds to each line). */
+.einlesen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-7) var(--s-8); align-items: start; }
+.einlesen h2 { margin-bottom: var(--s-3); }
+.arten { border-top: 1px solid var(--line-strong); }
+.arten > div { padding-block: var(--s-3); border-bottom: 1px solid var(--line); }
+.arten dt { font-weight: 700; }
+.arten dd { color: var(--ink-2); }
+.muster { display: grid; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line); color: var(--ink-2); }
+
+.wirkung { display: grid; gap: var(--s-4); }
+.alert + .wirkung { margin-top: var(--s-5); }
+.wirkung .aufteilung { max-width: 880px; margin-bottom: var(--s-3); }
+.teile-z :is(th, td) { padding-block: var(--s-2); border-top: 1px solid var(--line); }
+.teile-z tr:first-child > * { border-top: 0; }
+.teile-z small { color: var(--ink-2); }
+.teile-z small.unklar { color: var(--warn); }
+.teile-z td { font-size: var(--text-lg); font-weight: 700; text-align: right; }
+.anzahl { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+.wirkung .hint, .zuordnung > p { max-width: 70ch; }
+.nach { margin-top: var(--s-5); }
+
+.zeilen :is(th, td) { padding: var(--s-3) var(--s-4) var(--s-3) 0; border-top: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.zeilen :is(th, td):last-child { padding-right: 0; }
+.zeilen thead th { padding-block: 0 var(--s-2); border: 0; color: var(--ink-2); font-size: var(--text-xs); }
+.zeilen tbody th { font-weight: 700; }
+.zeilen tbody th small { color: var(--ink-2); font-weight: 400; }
+.zeilen tbody th p { margin-top: var(--s-1); font-size: var(--text-sm); }
+.zeilen caption { padding-bottom: var(--s-2); font-weight: 700; text-align: left; }
+.zeilen .r, .buchungen .betrag { text-align: right; }
+.fertig-z { color: var(--ok); }
+.neben { color: var(--ink-2); font-weight: 400; }
+
+.buchungen { table-layout: fixed; }
+.buchungen .z { overflow-wrap: normal; }
+.buchungen thead th:first-child { width: 7.5rem; }
+.buchungen thead th:nth-child(3) { width: 8rem; }
+.buchungen thead th:last-child { width: 19rem; }
+.buchungen .tag small { color: var(--ink-2); white-space: normal; }
+.buchungen .betrag { font-weight: 700; }
+.buchungen .select { width: 100%; text-overflow: ellipsis; }
+.buchungen .select + .select { margin-top: var(--s-2); }
+.buchungen [data-out] :is(th, .betrag) { font-weight: 400; }
+
+.klapp > summary { min-height: var(--control-h); font-size: var(--text-lg); font-weight: 700; cursor: pointer; }
+.zuordnung { max-width: 760px; }
+.zuordnung .select { width: 100%; }
+.spalten tbody th { vertical-align: middle; }
+.spalten td { width: 60%; }
+.konten { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); min-width: 0; margin: 0; padding: 0; border: 0; }
+.konten legend { padding: 0; font-weight: 700; }
+.konten .check { min-height: 48px; font-size: var(--text-md); }
+.konten input { width: 20px; height: 20px; }
+
+@media (max-width: 1100px) { .buchungen thead th:last-child { width: 14rem; } .buchungen thead th:first-child { width: 6.5rem; } }
+@media (max-width: 900px) { .einlesen { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .einlesen .acts .btn, .wirkung .acts .btn, .nach .btn, .zuordnung .btn { width: 100%; }
+  .teile-z { width: 100%; }
+  .zeilen thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .zeilen, .zeilen :is(tbody, tr, th, td, caption) { display: block; width: auto; }
+  .zeilen tbody tr { padding-block: var(--s-3); border-top: 1px solid var(--line-strong); }
+  .zeilen tbody :is(th, td) { padding: 0 0 var(--s-1); border: 0; }
+  .zeilen td[data-l]::before { content: attr(data-l) ': '; color: var(--ink-2); font-size: var(--text-xs); font-weight: 400; }
+  .buchungen tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-4); }
+  .buchungen tbody th { grid-column: 1 / -1; grid-row: 1; }
+  .buchungen .betrag::before { display: none; }
+  .buchungen .wird { grid-column: 1 / -1; }
+}

@@ -1,0 +1,133 @@
+import { createHash } from 'node:crypto';
+import { sql } from 'kysely';
+import { decrypt } from '../crypto.ts';
+import type { Db } from '../db.ts';
+import { getBlob } from '../files/store.ts';
+import { MIGRATIONS_TABLE } from '../migrate.ts';
+import { Problem } from '../http/problem.ts';
+import { zipWriter } from './zip.ts';
+
+/** Bumped whenever the shape of the export changes; documented in docs/export-schema.md. */
+export const EXPORT_SCHEMA_VERSION = '2';
+
+/** Sign-in secrets and live sessions never leave the instance; neither do the operator's own notes on events (hosted edition). */
+const SKIP_TABLES = new Set(['session', 'totp_recovery_code', 'webauthn_credential', 'webauthn_challenge', 'idempotency_key', 'instance_setting', 'operator_event', 'cloud_stripe_event', MIGRATIONS_TABLE]);
+/** Credentials, tokens and keyed hashes are dropped; they are useless elsewhere and dangerous in a file. So are the operator's own note on a customer and an open payment page (hosted edition). */
+const DROP_COLUMN = /^(password_hash|invite_token_hash|reset_token_hash|token_hash|code_hash|handover_hash|manual_note|checkout_(?:url|key|session_id|expires_at)|email_hash|totp_secret_encrypted|totp_pending_secret_encrypted|totp_last_step|secret_encrypted|oidc_client_secret_encrypted)$/;
+/** Tables without organization_id, exported through their parent. */
+/** A product with child tables (lines of a document, …) lists them here: `child: { parent, key }`. */
+export const CHILDREN: Record<string, { parent: string; key: string }> = {};
+
+const sha = (b: Buffer) => createHash('sha256').update(b).digest('hex');
+const csvCell = (v: unknown) => {
+  if (v === null || v === undefined) return '';
+  let s = typeof v === 'object' ? JSON.stringify(v) : String(v);
+  // Formula guard for text only: negative amounts stay numbers.
+  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[";\n\r]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+};
+
+/**
+ * Plain values for JSON: dates as ISO strings, bytes as base64, encrypted columns decrypted under their plain name.
+ * Values that cannot be decrypted are counted (manifest `undecryptable`), never silently dropped.
+ */
+function clean(table: string, row: Record<string, unknown>, failed: Record<string, number>) {
+  const tryDecrypt = (column: string, v: unknown) => {
+    if (typeof v !== 'string' || !v) return null;
+    try {
+      return decrypt(v);
+    } catch {
+      failed[`${table}.${column}`] = (failed[`${table}.${column}`] ?? 0) + 1;
+      return null;
+    }
+  };
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(row)) {
+    if (DROP_COLUMN.test(k)) continue;
+    if (k.endsWith('_encrypted')) {
+      out[k.slice(0, -'_encrypted'.length)] = tryDecrypt(k, v);
+      continue;
+    }
+    out[k] = v instanceof Date ? v.toISOString() : Buffer.isBuffer(v) ? { base64: v.toString('base64') } : v;
+  }
+  return out;
+}
+
+/**
+ * Everything of one organisation as a ZIP: per table `data/<table>.jsonl` and `data/<table>.csv`, the stored files under
+ * `files/<sha256>`, and `manifest.json` with schema version, counts and the SHA-256 of every other file.
+ */
+/** Hands the ZIP to `write` piece by piece and returns the manifest. onProgress gets the share done (0–1); it runs outside the snapshot transaction. */
+export async function writeFullExport(db: Db, organizationId: string, write: (part: Buffer) => Promise<void>, onProgress?: (share: number) => Promise<void>) {
+  // One consistent snapshot: no invoice lines without their invoice because something was booked meanwhile.
+  return db.transaction().setIsolationLevel('repeatable read').setAccessMode('read only').execute((tx) => build(tx, organizationId, write, onProgress));
+}
+
+/** The same as one buffer: for the operator's download and tests, not for big archives. */
+export async function buildFullExport(db: Db, organizationId: string) {
+  const parts: Buffer[] = [];
+  const manifest = await writeFullExport(db, organizationId, async (part) => void parts.push(part));
+  return { file: Buffer.concat(parts), manifest };
+}
+
+async function build(db: Db, organizationId: string, write: (part: Buffer) => Promise<void>, onProgress?: (share: number) => Promise<void>) {
+  const columnsOf = new Map<string, string[]>();
+  for (const c of (await sql<{ t: string; c: string }>`select table_name as t, column_name as c from information_schema.columns where table_schema = 'public' order by ordinal_position`.execute(db)).rows) columnsOf.set(c.t, [...(columnsOf.get(c.t) ?? []), c.c]);
+  const failed: Record<string, number> = {};
+  const tables = (await sql<{ t: string; has_org: boolean }>`
+    select t.table_name as t, exists (select 1 from information_schema.columns c where c.table_schema = 'public' and c.table_name = t.table_name and c.column_name = 'organization_id') as has_org
+    from information_schema.tables t where t.table_schema = 'public' and t.table_type = 'BASE TABLE' order by 1`.execute(db)).rows;
+  const out = zipWriter(write);
+  const hashes = new Map<string, string>();
+  const add = async (name: string, data: Buffer) => {
+    // Without ZIP64 a ZIP holds 65,535 entries, the manifest included.
+    if (hashes.size + 1 >= 65_535) throw new Problem(413, 'too-large', 'Der Export ist für diese Version zu groß (über 65.535 Dateien).');
+    hashes.set(name, sha(data));
+    await out.add({ name, data });
+  };
+  const counts: Record<string, number> = {};
+  for (const [i, { t, has_org }] of tables.entries()) {
+    if (SKIP_TABLES.has(t)) continue;
+    if (i % 8 === 0) await onProgress?.((i / tables.length) * 0.8);
+    let rows: Record<string, unknown>[];
+    if (t === 'organization') rows = (await sql<Record<string, unknown>>`select * from organization where id = ${organizationId}`.execute(db)).rows;
+    else if (has_org) rows = (await sql<Record<string, unknown>>`select * from ${sql.table(t)} where organization_id = ${organizationId} order by 1`.execute(db)).rows;
+    else if (CHILDREN[t]) {
+      const { parent, key } = CHILDREN[t];
+      rows = (await sql<Record<string, unknown>>`select c.* from ${sql.table(t)} c join ${sql.table(parent)} p on p.id = c.${sql.ref(key)} where p.organization_id = ${organizationId}`.execute(db)).rows;
+    } else throw new Error(`full export: table ${t} has no organization_id and no parent; add it to CHILDREN or SKIP_TABLES`);
+    const cleaned = rows.map((r) => clean(t, r, failed));
+    counts[t] = cleaned.length;
+    // Header from the schema, so empty tables still say what they would hold.
+    const columns = (columnsOf.get(t) ?? []).filter((c) => !DROP_COLUMN.test(c)).map((c) => (c.endsWith('_encrypted') ? c.slice(0, -'_encrypted'.length) : c));
+    await add(`data/${t}.jsonl`, Buffer.from(cleaned.map((r) => JSON.stringify(r)).join('\n') + (cleaned.length ? '\n' : ''), 'utf8'));
+    // CSV for spreadsheets: same rows, bytes left out (they are in the JSONL).
+    const csvCols = columns.filter((c) => !cleaned.some((r) => r[c] && typeof r[c] === 'object' && 'base64' in (r[c] as object)));
+    await add(`data/${t}.csv`, Buffer.from('﻿' + [csvCols.join(';'), ...cleaned.map((r) => csvCols.map((c) => csvCell(r[c])).join(';'))].join('\r\n') + '\r\n', 'utf8'));
+  }
+  // Stored files once per content hash; deleted or missing blobs are listed, not fatal.
+  const blobs = await db.selectFrom('file').select('sha256').distinct().where('organization_id', '=', organizationId).where('purpose', '<>', 'export').execute();
+  const missing: string[] = [];
+  const corrupt: string[] = [];
+  // shortcut: no ZIP64 (65,535 entries, 4 GB); add it once an organisation's file store gets that big.
+  for (const [i, { sha256 }] of blobs.entries()) {
+    if (i % 100 === 0) await onProgress?.(0.8 + (i / blobs.length) * 0.2);
+    const data = await getBlob(sha256).catch((err: unknown) => void (err instanceof Problem && err.type === 'integrity' ? corrupt : missing).push(sha256));
+    if (data) await add(`files/${sha256}`, data);
+  }
+  const last = (await sql<{ name: string }>`select name from ${sql.table(MIGRATIONS_TABLE)} order by name desc limit 1`.execute(db)).rows[0]?.name ?? null;
+  const manifest = {
+    schemaVersion: EXPORT_SCHEMA_VERSION,
+    exportedAt: new Date().toISOString(),
+    organizationId,
+    databaseVersion: last,
+    counts,
+    missingFiles: missing,
+    corruptFiles: corrupt,
+    undecryptable: failed,
+    files: Object.fromEntries(hashes),
+  };
+  await out.add({ name: 'manifest.json', data: Buffer.from(JSON.stringify(manifest, null, 2), 'utf8') });
+  await out.end();
+  return manifest;
+}

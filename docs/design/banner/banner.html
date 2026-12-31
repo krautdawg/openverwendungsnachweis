@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Banner of the README, the plugin and the social preview: two shares of one invoice, closed by the brace (DESIGN.md). Colours from ../tokens.css; render with render.mjs. -->
+<html lang="de"><meta charset="utf-8"><title>Banner</title>
+<style>
+@font-face{font-family:Encode;src:url(../fonts/encode-sans-latin-ext-standard-normal.woff2);font-weight:100 900;font-stretch:75% 125%;unicode-range:U+0100-02FF}
+@font-face{font-family:Encode;src:url(../fonts/encode-sans-latin-standard-normal.woff2);font-weight:100 900;font-stretch:75% 125%;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{--ground:light-dark(#f2f4f1,#111411);--rail:light-dark(#dbe64c,#333a12);--rail-ink:light-dark(#171b16,#f2f7c4);--ink:light-dark(#171b16,#ecf0e9);--ink-2:light-dark(#444b42,#bcc4b8);--klammer:light-dark(#171b16,#dbe64c);color-scheme:light}
+.dark{color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{--x:48px;--amount:46px;--k:40px;height:100vh;display:grid;grid-template-rows:auto 1fr;background:var(--ground);color:var(--ink);font:500 21px/1.3 Encode,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden}
+.rail{background:var(--rail);color:var(--rail-ink);display:flex;align-items:center;justify-content:space-between;padding:0 var(--x);height:66px}
+.mark{display:flex;align-items:center;gap:12px;font-weight:700;font-size:26px;letter-spacing:-.02em}
+.mark svg{height:28px}
+main{display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px;padding:0 var(--x)}
+h1{font-size:74px;font-weight:700;font-stretch:87%;line-height:1.02;letter-spacing:-.035em}
+.sum{display:grid;grid-template-columns:auto var(--k) auto;column-gap:22px;align-items:center}
+.teile{display:grid;gap:30px;text-align:right}
+.sum b{display:block;font-size:var(--amount);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.sum span{color:var(--ink-2);white-space:nowrap}
+.sum>svg{height:100%;width:var(--k);min-height:210px}
+.sum path{fill:none;stroke:var(--klammer);stroke-width:9}
+.compact{--x:24px;--amount:35px;--k:28px;font-size:19px}.compact .rail{height:60px}.compact .rail p{display:none}.compact main{grid-template-columns:1fr;gap:0;align-content:space-evenly}.compact h1{font-size:46px}.compact .sum{column-gap:14px;justify-content:start}.compact .teile{gap:14px}.compact .sum>svg{min-height:148px}
+.social{--x:64px;--amount:45px;--k:46px;font-size:24px}.social .rail{height:104px}.social .mark{font-size:38px}.social .mark svg{height:40px}.social main{gap:24px}.social h1{font-size:80px;line-height:1.08}.social .teile{gap:76px}
+</style>
+<body>
+<div class="rail"><div class="mark"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M14 1v5c-2.700 0-4 1.100-4 3.700v2c0 2.200-.9 3.600-2.500 4.300C9.100 16.700 10 18.100 10 20.300v2c0 2.600 1.300 3.700 4 3.700v5c-5.800 0-8.700-2.700-8.700-8v-2c0-2-1.300-2.900-4.300-2.900v-4.200c3 0 4.300-.9 4.300-2.900V9C5.300 3.700 8.200 1 14 1z"/><path d="M18 1.500h13v11H18zM18 16h13v5.500H18zM18 25h13v5.500H18z"/></svg>OpenVerwendungsnachweis</div><p>Fördermittel abrechnen. Quelloffen.</p></div>
+<main>
+<h1>Eine Rechnung,<br>zwei Förderungen.<br>Geht auf.</h1>
+<div class="sum"><div class="teile"><div><b>357,00 €</b><span>Offene Bühne</span></div><div><b>833,00 €</b><span>Sommerfest</span></div></div>
+<svg viewBox="0 0 40 210" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M2 5C16 5 19 12 19 26V80C19 97 26 105 38 105C26 105 19 113 19 130V184C19 198 16 205 2 205"/></svg>
+<div><b>1.190,00 €</b><span>Miete Tonanlage</span></div></div>
+</main>
+<script>const p=new URLSearchParams(location.search);document.body.className=p.get('v');document.documentElement.className=p.get('theme')</script>
+</body></html>

@@ -1,0 +1,7 @@
+# Served at /robots.txt by src/server/landing.ts, which fills in the origin. Only the landing page may be indexed.
+User-agent: *
+Allow: /$
+Allow: /landing/
+Disallow: /
+
+Sitemap: %ORIGIN%/sitemap.xml

@@ -1,0 +1,11 @@
+# Overlay for a server that already runs a reverse proxy: no Caddy, the app answers plain HTTP for that proxy.
+#   docker compose -f deploy/compose.yml -f deploy/compose.external.yml --env-file deploy/.env up -d --build
+services:
+  caddy:
+    # Nobody activates this profile, so the service stays off.
+    profiles: [bundled-proxy]
+  app:
+    ports: ["${APP_BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-3400}:3400"]
+    environment:
+      # A proxy on this host reaches the app through the gateway of the network in compose.yml. Elsewhere: the proxy's address.
+      TRUST_PROXY: ${TRUST_PROXY:-172.30.57.0/24}

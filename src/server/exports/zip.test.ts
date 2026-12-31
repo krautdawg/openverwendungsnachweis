@@ -1,0 +1,26 @@
+import { inflateRawSync } from 'node:zlib';
+import { expect, it } from 'vitest';
+import { cp1252, zip, zipWriter } from './zip.ts';
+
+it('writes a ZIP whose entries inflate back to the input', () => {
+  const z = zip([{ name: 'a.txt', data: Buffer.from('Hallo Welt') }, { name: 'ü/b.csv', data: Buffer.from('x;y\r\n1;2') }]);
+  expect(z.readUInt32LE(0)).toBe(0x04034b50);
+  expect(z.readUInt32LE(z.length - 22)).toBe(0x06054b50);
+  const size = z.readUInt32LE(18);
+  const nameLen = z.readUInt16LE(26);
+  expect(inflateRawSync(z.subarray(30 + nameLen, 30 + nameLen + size)).toString()).toBe('Hallo Welt');
+});
+
+it('writes the same bytes entry by entry', async () => {
+  const files = [{ name: 'a.txt', data: Buffer.from('Hallo Welt'.repeat(500)) }, { name: 'ü/leer.csv', data: Buffer.alloc(0) }];
+  const day = new Date(2027, 1, 3, 10, 20, 30);
+  const parts: Buffer[] = [];
+  const w = zipWriter(async (p) => void parts.push(p), day);
+  for (const f of files) await w.add(f);
+  await w.end();
+  expect(Buffer.concat(parts).equals(zip(files, day))).toBe(true);
+});
+
+it('encodes umlauts and the euro sign for DATEV', () => {
+  expect([...cp1252('Grün 5 € – ok ✓')]).toEqual([0x47, 0x72, 0xfc, 0x6e, 0x20, 0x35, 0x20, 0x80, 0x20, 0x96, 0x20, 0x6f, 0x6b, 0x20, 0x3f]);
+});

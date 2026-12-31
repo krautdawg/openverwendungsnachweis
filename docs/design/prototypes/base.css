@@ -1,0 +1,83 @@
+/* Hallmark · shape: shared parts of every page · genre: modern-minimal · theme: custom · idea: "Every total is a brace: the point shows the whole, the arms hold its receipts, and it closes only when they add up to the cent." · vibe: "a sum you can check with a finger"
+ * paper: #f2f4f1, field #dbe64c (night #262c0c) · accent: #1d46c9 · display: Encode Sans · body: Encode Sans · signature: the brace · axes: light/grotesk-heavy/chromatic-blue · posture: Committed (highlighter field, ink brace, blue action) · contrast: pass · modes: light+dark · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: E, a brace built from tiles can show seams; the straight parts overlap the tiles by one pixel */
+@font-face { font-family: 'Encode Sans Variable'; font-weight: 100 900; font-stretch: 75% 125%; font-display: swap; src: url('../fonts/encode-sans-latin-standard-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Encode Sans Variable'; font-weight: 100 900; font-stretch: 75% 125%; font-display: swap; src: url('../fonts/encode-sans-latin-ext-standard-normal.woff2') format('woff2'); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--text-md)/var(--leading) var(--font-text); font-synthesis: none; text-wrap: pretty; accent-color: var(--accent); }
+h1, h2, h3, p, dl, dd, ol, ul, figure, fieldset, legend { margin: 0; padding: 0; border: 0; min-width: 0; }
+ol, ul { list-style: none; }
+h1, h2, h3, .wordmark { font-family: var(--font-display); font-stretch: var(--eng); font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h3 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: 0; }
+b, strong { font-weight: 700; }
+small { font-size: var(--text-xs); line-height: 1.4; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0; text-align: left; font-weight: 400; vertical-align: baseline; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:active { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+[hidden] { display: none !important; }
+.z { font-stretch: var(--eng); font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
+.i { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; z-index: 9; top: 0; left: 0; padding: var(--s-3) var(--s-4); background: var(--ink); color: var(--ink-inverse); transform: translateY(-110%); }
+.skip:focus-visible { transform: none; outline-color: var(--focus-on-inverse); outline-offset: -5px; }
+.wordmark { display: inline-flex; align-items: center; gap: var(--s-3); min-height: 48px; color: inherit; font-size: var(--text-lg); text-decoration: none; }
+.mark { flex: none; width: 28px; height: 28px; fill: currentColor; }
+.unklar { color: var(--warn); font-weight: 700; }
+
+/* Controls */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; padding: var(--s-1) var(--s-5); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 700 var(--text-md)/1.2 var(--font-text); font-stretch: var(--eng); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--t-fast) var(--ease); }
+.btn:hover { background: var(--surface-sunk); }
+.btn:active { background: var(--line); }
+.btn--primary { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover, .btn--primary:active { border-color: var(--accent-hover); background: var(--accent-hover); }
+.btn--weg { border-color: var(--danger); color: var(--danger); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+input, select, textarea { width: 100%; min-height: 48px; padding: var(--s-2) var(--s-3); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: inherit; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: -1px; }
+input:disabled, select:disabled { opacity: 0.55; cursor: not-allowed; }
+[aria-invalid='true'] { border-color: var(--warn); outline: 1px solid var(--warn); outline-offset: -2px; }
+[aria-invalid='true']:focus-visible { outline: 3px solid var(--focus); outline-offset: -1px; }
+
+/* The brace. The point (left, or top when it lies) touches the whole, the arms span the parts.
+   --k width of the brace, a multiple of 8 so that every edge falls on a pixel; --p place of the point along its length, 0 to 1.
+   Masks, so any height works and the colour is a token. */
+:root {
+  --kl-oben: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M37.5 100V52C37.5 18 60 0 100 0V12.5C68 12.5 50 26 50 52V100Z'/%3E%3C/svg%3E");
+  --kl-unten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M37.5 0V48C37.5 82 60 100 100 100V87.5C68 87.5 50 74 50 48V0Z'/%3E%3C/svg%3E");
+  --kl-spitze: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150' preserveAspectRatio='none'%3E%3Cpath d='M37.5 0V28C37.5 56 26 68.75 0 68.75V81.25C26 81.25 37.5 94 37.5 122V150H50V122C50 98 42 79 18 75C42 71 50 52 50 28V0Z'/%3E%3C/svg%3E");
+  --kl-links: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M100 37.5H52C18 37.5 0 60 0 100H12.5C12.5 68 26 50 52 50H100Z'/%3E%3C/svg%3E");
+  --kl-rechts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 37.5H48C82 37.5 100 60 100 100H87.5C87.5 68 74 50 48 50H0Z'/%3E%3C/svg%3E");
+  --kl-krone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 100' preserveAspectRatio='none'%3E%3Cpath d='M0 37.5H28C56 37.5 68.75 26 68.75 0H81.25C81.25 26 94 37.5 122 37.5H150V50H122C98 50 79 42 75 18C71 42 52 50 28 50H0Z'/%3E%3C/svg%3E");
+  --kl-voll: linear-gradient(var(--plate-ink), var(--plate-ink));
+}
+.klammer { --k: 24px; --p: 0.5; --arm: calc(var(--k) * 0.125); --achse: calc(var(--k) * 0.375); --takt: calc(var(--k) * 0.25); --luft: calc(var(--k) * 0.5);
+  --a1: calc(var(--p) * 100% - var(--k) * 1.75 + 2px); --a2: calc((1 - var(--p)) * 100% - var(--k) * 1.75 + 2px); --ort: calc(var(--p) * 100% + (var(--p) * 1.5 - 0.75) * var(--k));
+  --ende: var(--kl-unten); --strich: var(--kl-voll);
+  display: block; flex: none; align-self: stretch; width: var(--k); min-height: calc(var(--k) * 3.5); background: var(--klammer);
+  mask-repeat: no-repeat;
+  mask-image: var(--kl-oben), var(--kl-voll), var(--kl-spitze), var(--strich), var(--ende);
+  mask-size: var(--k) var(--k), var(--arm) var(--a1), var(--k) calc(var(--k) * 1.5), var(--arm) var(--a2), var(--k) var(--k);
+  mask-position: 0 0, left var(--achse) top calc(var(--k) - 1px), left 0 top var(--ort), left var(--achse) bottom calc(var(--k) - 1px), left 0 bottom 0;
+  --lg-bild: var(--kl-links), var(--kl-voll), var(--kl-krone), var(--strich), var(--ende);
+  --lg-mass: var(--k) var(--k), var(--a1) var(--arm), calc(var(--k) * 1.5) var(--k), var(--a2) var(--arm), var(--k) var(--k);
+  --lg-ort: 0 0, left calc(var(--k) - 1px) top var(--achse), left var(--ort) top 0, right calc(var(--k) - 1px) top var(--achse), right 0 top 0; }
+/* Open: a part is unclear or too much. The second arm breaks into dashes and has no end. Six widths high, so that two dashes always show */
+.klammer.offen { min-height: calc(var(--k) * 6); --ende: none; --strich: repeating-linear-gradient(to bottom, var(--plate-ink) 0 var(--takt), transparent 0 var(--luft)); }
+.klammer.zu { transform: scaleX(-1); }
+.klammer.liegt { --ende: var(--kl-rechts); width: 100%; height: var(--k); min-height: 0; mask-image: var(--lg-bild); mask-size: var(--lg-mass); mask-position: var(--lg-ort); }
+/* Lies down on narrow screens: whole above, parts below. .frueh does so earlier, where three levels stand side by side */
+@media (max-width: 760px) {
+  .klammer.dreht { --ende: var(--kl-rechts); width: 100%; height: var(--k); min-height: 0; mask-image: var(--lg-bild); mask-size: var(--lg-mass); mask-position: var(--lg-ort); }
+  .klammer.dreht.offen { --ende: none; --strich: repeating-linear-gradient(to right, var(--plate-ink) 0 var(--takt), transparent 0 var(--luft)); }
+}
+@media (max-width: 960px) {
+  .klammer.frueh { --ende: var(--kl-rechts); width: 100%; height: var(--k); min-height: 0; mask-image: var(--lg-bild); mask-size: var(--lg-mass); mask-position: var(--lg-ort); }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }

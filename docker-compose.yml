@@ -1,0 +1,47 @@
+# Local development: Postgres + Mailpit (SMTP sink, web UI on :18126).
+# `docker compose --profile app up` also runs the app itself on :3400.
+services:
+  db:
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    image: postgres:18
+    # The log names a refused change, never the row it was about.
+    command: ["postgres", "-c", "log_error_verbosity=terse"]
+    environment:
+      POSTGRES_USER: openapps
+      POSTGRES_PASSWORD: openapps
+      POSTGRES_DB: openapps
+    ports: ["127.0.0.1:55441:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openapps"]
+      interval: 2s
+      retries: 20
+  mail:
+    image: axllent/mailpit:v1.27
+    ports: ["127.0.0.1:11126:1025", "127.0.0.1:18126:8025"]
+  app:
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+    profiles: [app]
+    build: .
+    environment:
+      DATABASE_URL: postgres://openapps:openapps@db:5432/openapps
+      SMTP_URL: smtp://mail:1025
+      PUBLIC_URL: http://localhost:3400
+      COOKIE_SECURE: "false"
+      DEMO_MODE: ${DEMO_MODE:-false}
+      EN_HOSTS: ${EN_HOSTS:-}
+      CONTACT_URL: ${CONTACT_URL:-}
+      HOSTED_SIGNUP_URL: ${HOSTED_SIGNUP_URL:-}
+      FEEDBACK_TO: ${FEEDBACK_TO:-}
+      OPERATOR_LINE: ${OPERATOR_LINE:-}
+      GIT_SHA: ${GIT_SHA:-}
+      IMPRINT_URL: ${IMPRINT_URL:-}
+      PRIVACY_URL: ${PRIVACY_URL:-}
+      DEMO_RESET_HOURS: ${DEMO_RESET_HOURS:-24}
+    ports: ["3400:3400"]
+    volumes: [files:/data]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  pgdata:
+  files:

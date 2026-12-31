@@ -1,0 +1,21 @@
+/* Plan tab and deadlines (lane l5). The brace, the plan rows and the tables of limits are in shared/vn.css. */
+.betraege { display: grid; grid-template-columns: auto auto; gap: 0 var(--s-3); margin-top: var(--s-2); color: var(--ink-2); font-size: var(--text-sm); }
+.vn .plan .betraege { width: max-content; }
+.betraege > div { display: contents; }
+.betraege dd { text-align: right; }
+.betraege .drueber { color: var(--ink); font-weight: 700; }
+.plan h3 + .gross small { display: inline; margin-left: var(--s-2); color: var(--ink-2); font-weight: 400; letter-spacing: 0; }
+.plan .was { overflow-wrap: anywhere; }
+.vn p.lose { margin-block: var(--s-4); }
+.plan td.r { text-align: right; }
+.plan td .btn, .grenzen td .btn { margin-top: var(--s-2); }
+.grenzen + .grenzen { margin-top: var(--s-7); }
+.grenzen td > * + * { margin-top: var(--s-1); }
+.grenzen td > a { display: inline-block; margin-top: var(--s-2); }
+.grenzen h2 + p { margin-top: var(--s-2); max-width: 75ch; }
+.grenzen tbody th a { font-weight: 700; }
+.grenzen tbody th small, .grenzen td > small:not(.ausser, .unklar) { color: var(--ink-2); font-weight: 400; }
+.grenzen form { display: grid; gap: var(--s-2); max-width: 20rem; margin-top: var(--s-3); }
+.einnahmen { margin-top: var(--s-8); }
+.einnahmen .plan { margin-top: var(--s-3); }
+@media (max-width: 760px) { .plan .betraege { justify-self: center; text-align: left; } .einnahmen .plan > li > p { text-align: center; } }

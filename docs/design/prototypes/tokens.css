@@ -1,0 +1,110 @@
+/* Brand tokens of OpenVerwendungsnachweis: colours and fonts. Everything else references these.
+   Drop-in for the chassis file src/web/styles/tokens.css: same names, new values, plus five names at the end of the colours.
+   Two themes, one set of names: light-dark(light, dark) follows the system, data-theme="light|dark" on <html> overrides it. Print is always light.
+   There is no green for "allowed" on purpose: the app never says that. --ok marks finished work only. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --ground: light-dark(#f2f4f1, #111411);          /* cool grey, no cream */
+  --surface: light-dark(#fdfefc, #1a1f1a);         /* tables, sheets, inputs */
+  --surface-sunk: light-dark(#e4e8e2, #283028);    /* hover rows, wells */
+  --rail: light-dark(#dbe64c, #333a12);            /* highlighter: navigation, landing fields, mail header; keep in step with BRAND.themeColor */
+  --rail-raised: light-dark(#ebf38f, #475119);
+  --rail-ink: light-dark(#171b16, #f2f7c4);
+  --rail-ink-muted: light-dark(#434914, #cdd596);
+
+  /* Ink */
+  --ink: light-dark(#171b16, #ecf0e9);
+  --ink-2: light-dark(#444b42, #c0c8bc);
+  --ink-3: light-dark(#5a6257, #a1aa9c);           /* placeholders, meta */
+  --ink-inverse: light-dark(#fdfefc, #171b16);     /* on fills of --ink or --ok */
+  --ink-inverse-2: light-dark(#c3cabf, #444b42);
+  --line: light-dark(#d0d6cd, #374037);            /* 1px hairlines */
+  --line-strong: light-dark(#79826f, #7f8a7a);     /* control borders */
+
+  --scrim: light-dark(rgb(23 27 22 / 0.4), rgb(0 0 0 / 0.6));
+
+  /* White plate with dark print in both themes: signature field, QR code, picture of a receipt */
+  --plate: #fdfefc;
+  --plate-ink: #171b16;
+
+  /* Action: primary buttons, links, focus, current selection */
+  --accent: light-dark(#1d46c9, #a9bcff);
+  --accent-hover: light-dark(#15359c, #c6d3ff);
+  --accent-ink: light-dark(#fdfefc, #0f1c52);
+  --accent-soft: light-dark(#e2e8fb, #222c4d);
+  --focus: light-dark(#1d46c9, #a9bcff);
+  --focus-on-inverse: light-dark(#a9bcff, #1d46c9);
+
+  /* State */
+  --ok: light-dark(#2f6b45, #8fcfa4);              /* finished work: imported, frozen. Never "eligible" or "allowed" */
+  --ok-soft: light-dark(#deeee3, #1b3325);
+  --warn: light-dark(#8a4600, #f4b36a);            /* unclear: a fact is missing */
+  --warn-soft: light-dark(#fbe8d3, #3d2a14);
+  --danger: light-dark(#b01f2e, #ff9a9a);
+  --danger-soft: light-dark(#fae1e3, #45191e);
+  --demo: light-dark(#cfd6ea, #39415a);            /* demo banner only */
+  --demo-ink: light-dark(#171b16, #ecf0e9);
+
+  /* The signature: the brace. Closed when the parts add up to the whole, to the cent */
+  --klammer: light-dark(#171b16, #dbe64c);
+  --feld: light-dark(#dbe64c, #262c0c);            /* landing fields */
+  --feld-ink: light-dark(#171b16, #e6ef77);
+  --band: light-dark(#171b16, #1a1f1a);            /* dark band with the funders' rules */
+  --band-ink: light-dark(#f2f4f1, #ecf0e9);
+
+  /* Line colours of the chassis (status and accents) */
+  --court-blau: light-dark(#1d46c9, #a9bcff);
+  --court-gruen: light-dark(#2f6b45, #8fcfa4);
+  --court-rot: light-dark(#b01f2e, #ff9a9a);
+  --court-gelb: light-dark(#8c8f12, #dbe64c);
+  --court-orange: light-dark(#a85a10, #f4b36a);
+  --court-tuerkis: light-dark(#1a7470, #74cbc4);
+  --court-grau: light-dark(#6b7468, #a1aa9c);
+  --court-schwarz: light-dark(#171b16, #ecf0e9);
+
+  /* Type: one family with a width axis. 100 % for reading, 87 % for figures and heads */
+  --font-text: 'Encode Sans Variable', 'Encode Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Encode Sans Variable', 'Encode Sans', 'Segoe UI', system-ui, sans-serif;
+  --eng: 87%;             /* font-stretch of heads, tables and amounts */
+  --text-xs: 0.875rem;    /* 14px meta, table heads */
+  --text-sm: 0.9375rem;   /* 15px dense tables */
+  --text-md: 1rem;        /* 16px body */
+  --text-lg: 1.1875rem;   /* 19px */
+  --text-xl: 1.5rem;      /* 24px section heads, totals */
+  --text-2xl: clamp(1.875rem, 1.35rem + 2.2vw, 2.75rem);  /* page titles: 30 to 44px */
+  --leading: 1.5;
+
+  /* Space: 8px grid, 4px half step */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  --radius: 6px;
+  --control-h: 40px;
+  --rail-w: 248px;
+  --rail-w-collapsed: 64px;
+  --sheet-w: min(560px, 100vw);
+  --shadow-sheet: -12px 0 32px light-dark(rgb(23 27 22 / 0.14), rgb(0 0 0 / 0.5)), 0 0 0 1px light-dark(transparent, #374037);
+  --shadow-pop: 0 12px 32px light-dark(rgb(23 27 22 / 0.18), rgb(0 0 0 / 0.55)), 0 0 0 1px light-dark(transparent, #374037);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+/* Paper stays paper: prints use the light values whatever the screen shows. */
+@media print { :root, :root[data-theme] { color-scheme: light; } }
+
+@media (pointer: coarse) {
+  :root { --control-h: 48px; }
+}

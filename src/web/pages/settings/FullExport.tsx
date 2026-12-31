@@ -1,0 +1,73 @@
+import { useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { api, ApiError } from '../../lib/api.ts';
+import { isActive, useJobs } from '../../components/JobTray.tsx';
+import { useFormat } from '../../lib/format.ts';
+import { useText } from '../../lang/index.ts';
+import { useTitle } from '../../lib/useTitle.ts';
+
+interface Export { id: string; sizeBytes: number; sha256: string; createdAt: string; expiresAt: string }
+
+export function FullExport() {
+  const tx = useText();
+  const fmt = useFormat();
+  useTitle(tx('settings.tab.export'));
+  const qc = useQueryClient();
+  const list = useQuery({ queryKey: ['full-exports'], queryFn: () => api<Export[]>('/exports/full'), retry: false });
+  const [busy, setBusy] = useState(false);
+  const jobs = useJobs();
+  const running = jobs.data?.find((j) => j.kind === 'full_export' && isActive(j));
+  const [error, setError] = useState<string>();
+
+  // The download needs a fresh confirmation: a short-lived link is fetched through the API (which asks for it).
+  async function download(id: string) {
+    setError(undefined);
+    try {
+      const { url } = await api<{ url: string }>(`/exports/full/${id}/link`, { method: 'POST' });
+      window.location.assign(url);
+    } catch (err) {
+      setError(err instanceof ApiError ? [err.problem.title, err.problem.detail].filter(Boolean).join(' ') : tx('shell.failed'));
+    }
+  }
+  async function run() {
+    setBusy(true);
+    setError(undefined);
+    try {
+      await api('/exports/full', { method: 'POST' });
+      // The job tray takes over from here and refreshes the list when the export is ready.
+      await qc.invalidateQueries({ queryKey: ['jobs'] });
+    } catch (err) {
+      setError(err instanceof ApiError ? [err.problem.title, err.problem.detail].filter(Boolean).join(' ') : tx('shell.failed'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section aria-labelledby="fx-title">
+      <h2 id="fx-title" style={{ marginBottom: 'var(--s-2)' }}>{tx('settings.tab.export')}</h2>
+      <p className="muted" style={{ maxWidth: '72ch', marginBottom: 'var(--s-4)' }}>
+        {tx('settings.export.intro')} <code>docs/export-schema.md</code>.
+      </p>
+      {list.error && <div className="alert alert-error" role="alert">{list.error instanceof ApiError ? list.error.problem.title : tx('settings.export.unavailable')}</div>}
+      {error && <div className="alert alert-error" role="alert" style={{ marginBottom: 'var(--s-4)' }}>{error}</div>}
+      {!list.error && (
+        <>
+          <div className="actions-row" style={{ marginTop: 0, marginBottom: 'var(--s-4)' }}>
+            <button className="btn btn-primary" aria-busy={busy || !!running} disabled={busy || !!running} onClick={() => void run()}>{running ? tx('settings.export.running', { progress: running.progress }) : tx('settings.export.create')}</button>
+          </div>
+          {running && <p className="muted" style={{ marginBottom: 'var(--s-4)' }}>{tx('settings.export.runningHint')}</p>}
+          <ul className="timeline" aria-label={tx('settings.export.list')}>
+            {list.data?.length === 0 && <li style={{ gridTemplateColumns: '1fr' }}><span className="muted">{tx('settings.export.none')}</span></li>}
+            {list.data?.map((x) => (
+              <li key={x.id} style={{ gridTemplateColumns: '1fr auto' }}>
+                <span>{fmt.dateTime(x.createdAt)} <span className="meta">· {fmt.bytes(x.sizeBytes)} · {tx('settings.export.until', { date: fmt.date(x.expiresAt) })} · SHA-256 {x.sha256.slice(0, 12)}…</span></span>
+                <button className="btn btn-ghost" onClick={() => void download(x.id)}>{tx('settings.export.download')}</button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}

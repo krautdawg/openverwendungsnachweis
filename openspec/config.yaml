@@ -1,0 +1,18 @@
+schema: spec-driven
+
+# Shown to AI when creating artifacts.
+context: |
+  OpenVerwendungsnachweis (working name): grant accounting and proof of use of funds for
+  recipients in Germany, on the shared chassis of the suite. Derived from OpenVerein a90c228.
+  Stack: Node 24 running TypeScript directly, Fastify 5 + zod, Kysely + pg on
+  PostgreSQL 18, React 19 + Vite, plain CSS tokens, vitest, Playwright, one Docker image.
+  Every UI action goes through the public API under /api/v1 (zod schema, OpenAPI).
+  Writes and their audit event share one transaction. UI text is German with "Du".
+  Branding lives only in src/shared/brand.ts and src/web/styles/tokens.css.
+  Specs are written in German, requirements use "MUSS (SHALL)".
+
+rules:
+  proposal:
+    - Name the module permission, audit events and the GDPR impact (Art. 15 export, anonymisation) of new personal data
+  tasks:
+    - Each slice ends with a vitest test and, for UI flows, an e2e spec

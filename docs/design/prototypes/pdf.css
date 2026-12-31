@@ -1,0 +1,55 @@
+/* Hallmark · shape: A4 proof of use, figures and list of receipts · genre: modern-minimal · theme: custom · idea: "Every total is a brace: the point shows the whole, the arms hold its receipts, and it closes only when they add up to the cent." · vibe: "two sheets an auditor can tick off"
+ * paper: #fdfefc · accent: none, dark print only · display: Encode Sans · body: Encode Sans · signature: one brace for each budget line, drawn as a path
+ * axes: light/grotesk-heavy/neutral · posture: Restrained · contrast: pass · modes: light only, paper · scope: app · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: H, seven receipts beside three totals compete; the totals are set twice as large */
+@import url('./tokens.css');
+@import url('./base.css');
+@page { size: A4; margin: 0; }
+:root { color-scheme: light; }
+body { background: var(--surface); }
+main { display: grid; justify-content: safe center; overflow-x: auto; }
+.a4 { display: flex; flex-direction: column; width: 794px; min-height: 1122px; padding: 56px 56px var(--s-5); background: var(--plate); color: var(--plate-ink); font-size: 14px; line-height: 1.45; break-after: page; }
+.a4:last-child { break-after: auto; }
+header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-6); align-items: end; padding-bottom: var(--s-4); border-bottom: 3px solid currentColor; }
+h1, .titel { margin-block: var(--s-1); font-size: 34px; letter-spacing: -0.02em; }
+header dl > div { display: grid; grid-template-columns: 136px auto; gap: var(--s-3); font-size: 12.5px; }
+h2 { font-size: 19px; }
+h3 { font-size: 16px; }
+small { display: block; font-size: 12.5px; }
+.r { text-align: right; }
+.ausgaben { margin-top: var(--s-5); }
+.spalten, .posten { display: grid; grid-template-columns: 218px 104px 16px minmax(0, 1fr); gap: 0 var(--s-4); align-items: center; }
+.spalten { margin-block: var(--s-2); font-size: 12.5px; }
+.spalten span:nth-child(2) { text-align: right; }
+.posten { padding-block: var(--s-3); border-top: 1px solid var(--line); }
+.posten p { font-size: 12.5px; }
+.posten .ist { font-size: 22px; font-weight: 700; text-align: right; }
+.kl { fill: currentColor; max-width: none; }
+.posten ul { display: grid; align-content: center; }
+.posten li { display: grid; grid-template-columns: 38px 54px minmax(0, 1fr) auto; align-items: center; height: 27px; }
+.gesamt { display: grid; grid-template-columns: 218px 160px; gap: 0; align-items: center; padding-block: var(--s-3); border-block: 3px solid currentColor; font-weight: 700; font-size: 16px; }
+.gesamt { grid-template-columns: minmax(0, 1fr) auto; }
+.gesamt p:last-child { font-size: 30px; letter-spacing: -0.02em; }
+.gesamt small { font-weight: 400; }
+.ein, .erkl { margin-top: var(--s-5); }
+.ein th, .ein td { padding-block: var(--s-1); }
+.ein th { font-size: 12.5px; }
+.ein tbody tr, .ein tfoot tr { border-top: 1px solid var(--line); }
+.ein tfoot td { font-weight: 700; }
+.ein .r { width: 128px; }
+.erkl p { margin-top: var(--s-1); max-width: 75ch; }
+.unter { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s-7); margin-top: auto; padding-top: 56px; font-size: 12.5px; }
+.unter span { display: block; margin-bottom: var(--s-1); border-top: 1px solid currentColor; }
+footer p { white-space: nowrap; }
+footer { display: flex; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-5); font-size: 12px; }
+.a4 > .erkl + footer { margin-top: auto; }
+.klein p { font-size: 13px; }
+.liste { margin-top: var(--s-5); }
+.liste thead th { padding-bottom: var(--s-2); font-size: 12.5px; }
+.liste td { padding: var(--s-2) var(--s-3) var(--s-2) 0; border-top: 1px solid var(--line); vertical-align: top; }
+.liste td:last-child, .liste th:last-child { padding-right: 0; }
+.liste .grp th { padding-top: var(--s-5); padding-bottom: var(--s-1); font-size: 16px; font-weight: 700; }
+.liste .grp td { padding-top: var(--s-5); border: 0; font-size: 16px; font-weight: 700; }
+.liste tfoot td { border-top: 3px solid currentColor; font-weight: 700; font-size: 16px; }
+.liste tbody { break-inside: avoid; }
+@media print { main { display: block; overflow: visible; } }

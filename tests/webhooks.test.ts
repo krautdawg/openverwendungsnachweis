@@ -1,0 +1,138 @@
+import { createServer } from 'node:http';
+import { createServer as createSocketServer, type AddressInfo, type Socket } from 'node:net';
+import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { config } from '../src/server/config.ts';
+import { encrypt } from '../src/server/crypto.ts';
+import { isPrivateAddress, processWebhooks, pruneWebhookDeliveries, signature } from '../src/server/webhooks/worker.ts';
+import { client, reset, setupOrganization, testApp, userWithRole } from './helpers.ts';
+
+const ctx = await testApp();
+afterAll(() => ctx.close());
+
+let admin: ReturnType<typeof client>;
+let cookie: string;
+beforeEach(async () => {
+  await reset(ctx.db);
+  cookie = (await setupOrganization(ctx.app)).cookie;
+  admin = client(ctx.app, { cookie });
+});
+
+describe('webhooks', () => {
+  it('refuses private and plain-http targets in production mode', async () => {
+    expect(isPrivateAddress('10.1.2.3')).toBe(true);
+    expect(isPrivateAddress('192.168.0.1')).toBe(true);
+    expect(isPrivateAddress('::ffff:127.0.0.1')).toBe(true);
+    expect(isPrivateAddress('93.184.216.34')).toBe(false);
+    for (const ip of ['::1', 'fd00::1', 'fe80::1', '2001:db8::1', 'ff02::1', '224.0.0.1', '198.51.100.7', '[::1]']) expect(isPrivateAddress(ip), ip).toBe(true);
+    expect(isPrivateAddress('2606:4700:4700::1111')).toBe(false);
+    expect(isPrivateAddress('[2606:4700:4700::1111]')).toBe(false);
+    config.webhooksAllowPrivate = false;
+    expect((await admin.post('/webhooks', { url: 'http://example.org/hook', topics: ['person'] })).status).toBe(400);
+    expect((await admin.post('/webhooks', { url: 'https://127.0.0.1/hook', topics: ['person'] })).status).toBe(400);
+    expect((await admin.post('/webhooks', { url: 'https://[::1]/hook', topics: ['person'] })).status).toBe(400);
+    expect((await admin.post('/webhooks', { url: 'https://localhost/hook', topics: ['person'] })).status).toBe(400);
+    // A public IPv6 literal is a valid target.
+    expect((await admin.post('/webhooks', { url: 'https://[2606:4700:4700::1111]/hook', topics: ['person'] })).status).toBe(201);
+  });
+
+  it('checks the address at connection time, so a name that turns private is not reached', async () => {
+    config.webhooksAllowPrivate = false;
+    // Stored directly: a name that passed the check at registration and resolves to loopback now (DNS rebinding).
+    const org = (await ctx.db.selectFrom('organization').select('id').executeTakeFirstOrThrow()).id;
+    const hook = await ctx.db.insertInto('webhook').values({ organization_id: org, url: 'https://localhost:1/hook', topics: ['person'], secret_encrypted: encrypt('s'.repeat(32)), active: true }).returning('id').executeTakeFirstOrThrow();
+    await ctx.db.insertInto('webhook_delivery').values({ webhook_id: hook.id, organization_id: org, event: 'person.updated', entity_type: 'person', entity_id: null, occurred_at: new Date() }).execute();
+    await processWebhooks(ctx.db);
+    const d = await ctx.db.selectFrom('webhook_delivery').select(['error', 'status']).executeTakeFirstOrThrow();
+    expect(d.error).toContain('privaten Netz');
+  });
+
+  it('queues subscribed changes in the same transaction, signs them, retries failures, and is admin-only', async () => {
+    config.webhooksAllowPrivate = true;
+    const received: { headers: Record<string, string | string[] | undefined>; body: string }[] = [];
+    let fail = true;
+    const server = createServer((req, res) => {
+      let body = '';
+      req.on('data', (c) => (body += c));
+      req.on('end', () => {
+        received.push({ headers: req.headers, body });
+        res.writeHead(fail ? 500 : 204).end();
+      });
+    });
+    await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${(server.address() as AddressInfo).port}/hook`;
+    try {
+      const created = await admin.post('/webhooks', { url, topics: ['person'] });
+      expect(created.status, JSON.stringify(created.body)).toBe(201);
+      const secret = created.body.secret as string;
+      await admin.post('/persons', { lastName: 'Hook' });
+      await admin.post('/folders', { name: 'Nicht abonniert' });
+
+      expect(await processWebhooks(ctx.db)).toBe(1);
+      let d = (await admin.get(`/webhooks/${created.body.webhook.id}/deliveries`)).body[0];
+      expect(d).toMatchObject({ event: 'person.created', status: 'queued', attempts: 1, responseStatus: 500 });
+
+      fail = false;
+      await ctx.db.updateTable('webhook_delivery').set({ next_attempt_at: new Date() }).execute();
+      expect(await processWebhooks(ctx.db)).toBe(1);
+      d = (await admin.get(`/webhooks/${created.body.webhook.id}/deliveries`)).body[0];
+      expect(d).toMatchObject({ status: 'sent', attempts: 2 });
+
+      const last = received.at(-1)!;
+      const payload = JSON.parse(last.body);
+      expect(payload).toMatchObject({ event: 'person.created', entityType: 'person' });
+      expect(payload).not.toHaveProperty('diff');
+      expect(last.headers['x-openapp-signature']).toBe(signature(secret, Number(last.headers['x-openapp-timestamp']), last.body));
+
+      // Old delivered entries are pruned, fresh ones kept.
+      await ctx.db.updateTable('webhook_delivery').set({ occurred_at: new Date(Date.now() - 31 * 86_400_000), sent_at: new Date(Date.now() - 31 * 86_400_000) }).where('status', '=', 'sent').execute();
+      expect(await pruneWebhookDeliveries(ctx.db)).toBe(1);
+
+      const staff = client(ctx.app, { cookie: await userWithRole(ctx.app, cookie, 'Kassenführung') });
+      expect((await staff.get('/webhooks')).status).toBe(403);
+    } finally {
+      server.close();
+    }
+  });
+
+  it('a receiver that never finishes its answer costs ten seconds and holds up nobody else', async () => {
+    config.webhooksAllowPrivate = true;
+    const sockets: Socket[] = [];
+    // A header a second: the connection is never silent.
+    const slow = createSocketServer((s) => {
+      sockets.push(s);
+      s.on('error', () => undefined);
+      s.write('HTTP/1.1 200 OK\r\n');
+      const drip = setInterval(() => s.write('x-a: b\r\n'), 1_000);
+      s.on('close', () => clearInterval(drip));
+    });
+    let quickHits = 0;
+    const quick = createServer((req, res) => { quickHits++; req.resume(); res.writeHead(204).end(); });
+    const port = async (server: typeof slow | typeof quick) => { await new Promise<void>((r) => server.listen(0, '127.0.0.1', r)); return (server.address() as AddressInfo).port; };
+    const deliver = async (name: string, p: number) => {
+      const org = (await ctx.db.insertInto('organization').values({ name }).returning('id').executeTakeFirstOrThrow()).id;
+      const hook = await ctx.db.insertInto('webhook').values({ organization_id: org, url: `http://127.0.0.1:${p}/hook`, topics: ['person'], secret_encrypted: encrypt('s'.repeat(32)), active: true }).returning('id').executeTakeFirstOrThrow();
+      return async () => (await ctx.db.insertInto('webhook_delivery').values({ webhook_id: hook.id, organization_id: org, event: 'person.updated', entity_type: 'person', entity_id: null, occurred_at: new Date() }).returning('id').executeTakeFirstOrThrow()).id;
+    };
+    try {
+      const [a, b] = [await deliver('Langsam', await port(slow)), await deliver('Schnell', await port(quick))];
+      const stuck = await a();
+      await b();
+      const began = Date.now();
+      const round = processWebhooks(ctx.db);
+      while (!sockets.length) await new Promise((r) => setTimeout(r, 20));
+      // Later rounds go on for everybody else while the first one waits.
+      await b();
+      await processWebhooks(ctx.db);
+      expect(quickHits).toBe(2);
+      expect(Date.now() - began).toBeLessThan(5_000);
+      expect(sockets).toHaveLength(1);
+      await round;
+      expect(Date.now() - began).toBeLessThan(13_000);
+      expect(await ctx.db.selectFrom('webhook_delivery').select(['status', 'error']).where('id', '=', stuck).executeTakeFirst()).toEqual({ status: 'queued', error: 'Keine Antwort innerhalb von 10 Sekunden.' });
+    } finally {
+      slow.close();
+      quick.close();
+      for (const s of sockets) s.destroy();
+    }
+  });
+});
